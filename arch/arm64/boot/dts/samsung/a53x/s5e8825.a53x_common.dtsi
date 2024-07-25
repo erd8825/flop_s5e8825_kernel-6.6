@@ -2435,7 +2435,6 @@
 				sec,area-size = <133 266 341>; /* Indicator, navigation and edge zones */
 				sec,max_coords = <4096 4096>;
 				enable_settings_aot;
-				support_dex_mode;
 				support_fod;
 				support_fod_lp_mode;
 				support_mis_calibration_test;
@@ -2708,7 +2707,6 @@
 				tsp_avdd_ldo-supply = <&s_l16_reg>;
 				sec,irq_gpio = <&gpa0 3 0>;
 				sec,irq_flag = <8194>;
-				support_dex_mode;
 				sec,enable_sysinput_enabled;
 				support_open_short_test;
 				not_support_io_ldo;
