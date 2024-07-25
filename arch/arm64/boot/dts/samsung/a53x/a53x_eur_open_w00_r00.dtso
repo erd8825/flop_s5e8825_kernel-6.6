@@ -2847,7 +2847,6 @@
 		sec,area-size = <133 266 341>; /* Indicator, navigation and edge zones */
 		sec,max_coords = <4096 4096>;
 		enable_settings_aot;
-		support_dex_mode;
 		support_fod;
 		support_fod_lp_mode;
 		support_mis_calibration_test;
