@@ -209,7 +209,7 @@
 					battery,ignore_cisd_index_d = <0 80>; /* Do not use BUCK_OFF_PER_DAY, DROP_SENSOR_PER_DAY */
 					battery,expired_time = <9900>; /* 95 + 60 minutes = 155 */
 					battery,recharging_expired_time = <5400>; /* 90 minutes */
-					battery,battery_full_capacity = <4500>;
+					battery,battery_full_capacity = <5000>;
 					battery,ttf_capacity = <4390>;
 					battery,cv_data = <3367 850 1680 3053 860 1519 2802 870 1468 2506 880 1398 2116 890 1327 2070 900 1236 1845 910 1136 1831 920 1035 1796 930 924 1676 940 830 1529 950 709 1382 960 588 1040 970 468 957 980 288 832 990 107 713 1000 0>;
 					io-channels = <&s2mpu13_gpadc 2 &s2mpu13_gpadc 3>;
