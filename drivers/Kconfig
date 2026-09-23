@@ -323,5 +323,6 @@ source "drivers/battery/fuelgauge/sm5714_fuelgauge/Kconfig"
 source "drivers/muic/sm/sm5714/Kconfig"
 source "drivers/mfd/sm/sm5714/Kconfig"
 source "drivers/usb/typec/sm/sm5714/Kconfig"
+source "drivers/input/misc/hall/Kconfig"
 
 endmenu
