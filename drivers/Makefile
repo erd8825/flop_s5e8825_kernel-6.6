@@ -268,6 +268,7 @@ obj-y += battery/fuelgauge/sm5714_fuelgauge/
 obj-y += muic/sm/sm5714/
 obj-y += mfd/sm/sm5714/
 obj-y += usb/typec/sm/sm5714/
+obj-y += input/misc/hall/
 
 # Exynos SoC subdirs
 obj-y += soc/samsung/exynos/cpif/
