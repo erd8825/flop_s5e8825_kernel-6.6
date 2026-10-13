@@ -255,6 +255,7 @@ obj-y += muic/slsi/s2mf301/
 obj-y += battery/fuelgauge/s2mf301_fuelgauge/
 obj-y += sensorhub/
 obj-y += nfc/snvm/
+obj-y += nfc/lsi/
 obj-y += vibrator/dc/
 obj-y += input/touchscreen/focaltech/ft3519/
 obj-y += sensors_lego/
