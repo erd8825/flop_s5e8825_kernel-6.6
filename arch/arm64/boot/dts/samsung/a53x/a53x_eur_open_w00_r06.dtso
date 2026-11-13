@@ -1864,6 +1864,7 @@
 
 					s6e3fc3_a53x: s6e3fc3_a53x {
 						ddi = <&s6e3fc3>;
+						ap-vendor-setting = <&s6e3fc3>;
 						display-mode = <&a53x_panel_display_modes>;
 						power-ctrl = <&s6e3fc3_a53x_power_ctrl>;
 						freq-hop = <&a53x_freq_hop_table>;
