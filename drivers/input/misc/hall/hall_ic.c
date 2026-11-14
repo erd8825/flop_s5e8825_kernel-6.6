@@ -18,6 +18,7 @@
 #include <linux/input.h>
 #include <linux/workqueue.h>
 #include <linux/gpio.h>
+#include <linux/gpio/consumer.h>
 #include <linux/of_platform.h>
 #include <linux/of_gpio.h>
 #include <linux/of_device.h>
@@ -617,23 +618,23 @@ static struct hall_ic_pdata *hall_ic_parsing_dt(struct device *dev)
 	pdata->nhalls = nhalls;
 	for_each_child_of_node(node, pp) {
 		struct hall_ic_data *hall = &pdata->hall[i++];
-		enum of_gpio_flags flags;
+		struct gpio_desc *gpiod;
 
-		hall->gpio = of_get_gpio_flags(pp, 0, &flags);
-		if (hall->gpio < 0) {
-			ret = hall->gpio;
-			if (ret) {
-				pr_err("Failed to get gpio flags %d\n", ret);
-				return ERR_PTR(ret);
-			}
+		gpiod = devm_fwnode_gpiod_get_index(dev, of_fwnode_handle(pp),
+				NULL, 0, GPIOD_IN, dev_name(dev));
+		if (IS_ERR(gpiod)) {
+			ret = PTR_ERR(gpiod);
+			pr_err("Failed to get gpio %d\n", ret);
+			of_node_put(pp);
+			return ERR_PTR(ret);
 		}
 
-		hall->active_low = flags & OF_GPIO_ACTIVE_LOW;
-		gpio_direction_input(hall->gpio);
+		hall->gpio = desc_to_gpio(gpiod);
+		hall->active_low = gpiod_is_active_low(gpiod);
 		hall->irq = gpio_to_irq(hall->gpio);
 		hall->name = of_get_property(pp, "name", NULL);
 
-		pr_info("%s flags: %d\n", __func__, flags);
+		pr_info("%s active_low: %d\n", __func__, hall->active_low);
 		pr_info("%s %s\n", __func__, hall->name);
 
 		if (of_property_read_u32(pp, "event", &hall->event)) {
