@@ -18,7 +18,7 @@ set -e
 source "$(pwd)/kernel_build/lib/log.sh"
 
 # Other
-DEFAULT_DEFCONFIG="a25x_defconfig"
+DEFAULT_DEFCONFIG="a53x_defconfig"
 KERNEL_URL="https://github.com/FlopKernel-Series/flop_s5e8825_kernel"
 AK3_URL="https://github.com/FlopKernel-Series/AnyKernel3-s5e8825"
 AK3_TEST=0
