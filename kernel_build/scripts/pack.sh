@@ -6,7 +6,10 @@ packing() {
         echo -e "\n$(log_info "Building zip...")"
 
         log_info "Building vendor_boot v4 repacker..."
-        clang --target=aarch64-linux-gnu -std=c11 -D_FILE_OFFSET_BITS=64 \
+        "$AC_R510928_DIR/bin/clang" --target=aarch64-unknown-linux-musl \
+            --sysroot="$KDIR/../../../prebuilts/build-tools/sysroots/aarch64-unknown-linux-musl" \
+            -fuse-ld=lld --rtlib=compiler-rt --unwindlib=none \
+            -std=c11 -D_FILE_OFFSET_BITS=64 \
             -Os -static -s -o "$VENDOR_BOOT_REPACK_BIN" "$VENDOR_BOOT_REPACK_SRC" || exit 1
 
         cd "$AK3_DIR"
