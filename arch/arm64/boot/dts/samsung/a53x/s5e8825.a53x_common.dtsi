@@ -2867,6 +2867,14 @@
 				};
 			};
 
+			usb_notifier {
+				compatible = "samsung,usb-notifier";
+				udc = <&udc>;
+				status = "okay";
+				disable_host_wakelock;
+				disable_device_wakelock;
+			};
+
 			gnss_mailbox: gnss_mailbox {
 				status = "okay";
 				compatible = "samsung,exynos-gnss-mailbox";
