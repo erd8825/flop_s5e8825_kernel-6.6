@@ -179,3 +179,4 @@ sphinx_*/
 kernel_build/.deps
 log.txt
 modules.load.gen
+modules_out
