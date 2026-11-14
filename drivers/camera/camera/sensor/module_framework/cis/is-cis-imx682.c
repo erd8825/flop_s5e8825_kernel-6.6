@@ -236,7 +236,7 @@ static void sensor_imx682_cis_data_calculation(const struct sensor_pll_info_comp
 
 	dbg_sensor(1, "Fps : %d, max fps(%d)\n", frame_rate, cis_data->max_fps);
 	dbg_sensor(1, "min_frame_time(%d us)\n", cis_data->min_frame_us_time);
-	dbg_sensor(1, "Pixel rate(%d Khz)\n", cis_data->pclk / 1000);
+	dbg_sensor(1, "Pixel rate(%llu Khz)\n", cis_data->pclk / 1000);
 
 	/* Frame period calculation */
 	cis_data->frame_time = (cis_data->line_readOut_time * cis_data->cur_height / 1000);
@@ -406,7 +406,7 @@ int sensor_imx682_cis_QuadSensCal_write(struct v4l2_subdev *subdev)
 	u16 data_size;
 
 	ulong cal_addr;
-	u8 cal_data[SENSOR_IMX682_QUAD_SENS_CAL_SIZE] = {0, };
+	u8 *cal_data = NULL;
 
 #ifdef CONFIG_CAMERA_VENDER_MCD_V2
 	char *rom_cal_buf = NULL;
@@ -452,7 +452,11 @@ int sensor_imx682_cis_QuadSensCal_write(struct v4l2_subdev *subdev)
 	}
 #endif
 
-	memcpy(cal_data, (u16 *)cal_addr, SENSOR_IMX682_QUAD_SENS_CAL_SIZE);
+	cal_data = kmemdup((void *)cal_addr, SENSOR_IMX682_QUAD_SENS_CAL_SIZE, GFP_KERNEL);
+	if (!cal_data) {
+		ret = -ENOMEM;
+		goto p_err;
+	}
 
 #if SENSOR_IMX682_CAL_DEBUG
 	ret = sensor_imx682_cis_cal_dump(SENSOR_IMX682_QSC_DUMP_NAME, (char *)cal_data, (size_t)SENSOR_IMX682_QUAD_SENS_CAL_SIZE);
@@ -470,6 +474,7 @@ int sensor_imx682_cis_QuadSensCal_write(struct v4l2_subdev *subdev)
 		err("cis_imx682 QSC write Error(%d)\n", ret);
 
 p_err:
+	kfree(cal_data);
 	return ret;
 }
 #endif
@@ -594,7 +599,7 @@ int sensor_imx682_cis_set_seamless_mode_change_param(struct is_cis *cis)
 		frame_duration = MAX(frame_duration, cis_data->min_frame_us_time);
 		frame_length_lines = (u16)((pix_rate_freq_khz * frame_duration) / (line_length_pck * 1000));
 
-		dbg_sensor(1, "[MOD:D:%d] %s, vsync_cnt(%d): pix_rate_freq_khz (%d),"
+		dbg_sensor(1, "[MOD:D:%d] %s, vsync_cnt(%d): pix_rate_freq_khz (%llu),"
 			KERN_CONT "line_length_pck(%d), frame_length_lines(%#x)\n", cis->id, __func__,
 			cis_data->sen_vsync_count, pix_rate_freq_khz, line_length_pck, cis_data->frame_length_lines);
 		dbg_sensor(1, "[%s] calculated frame_duration(%d)\n", __func__, frame_duration);
@@ -1537,7 +1542,7 @@ int sensor_imx682_cis_set_frame_duration(struct v4l2_subdev *subdev, u32 frame_d
 	}
 
 	frame_length_lines = (u16)((pix_rate_freq_khz * frame_duration) / (line_length_pck * 1000));
-	dbg_sensor(1, "[MOD:D:%d] %s, pix_rate_freq_khz(%zu) frame_duration(%d us), llp(%d), fll(%d)\n",
+	dbg_sensor(1, "[MOD:D:%d] %s, pix_rate_freq_khz(%llu) frame_duration(%d us), llp(%d), fll(%d)\n",
 			cis->id, __func__, pix_rate_freq_khz, frame_duration, line_length_pck, frame_length_lines);
 
 	/* When SM/SSM is setted to fixed 240fps */
@@ -1787,7 +1792,7 @@ int sensor_imx682_cis_set_exposure_time(struct v4l2_subdev *subdev, struct ae_pa
 			goto p_err_unlock;
 	}
 
-	dbg_sensor(1, "[MOD:D:%d] %s, pixelrate(%zu), llp(%d), fll(%d), min_fine_int(%d) cit(%d)\n",  cis->id, __func__,
+	dbg_sensor(1, "[MOD:D:%d] %s, pixelrate(%llu), llp(%d), fll(%d), min_fine_int(%d) cit(%d)\n",  cis->id, __func__,
 		pix_rate_freq_khz, line_length_pck, cis_data->frame_length_lines, min_fine_int, coarse_int);
 
 #ifdef DEBUG_SENSOR_TIME
@@ -2518,14 +2523,13 @@ static struct is_cis_ops cis_ops_imx682 = {
 	.cis_check_rev_on_init = sensor_imx682_cis_check_rev_on_init,
 };
 
-int cis_imx682_probe(struct i2c_client *client,
-	const struct i2c_device_id *id)
+int cis_imx682_probe(struct i2c_client *client)
 {
 	int ret;
 	struct is_cis *cis = NULL;
 	struct is_device_sensor_peri *sensor_peri = NULL;
 
-	ret = sensor_cis_probe(client, id, &sensor_peri);
+	ret = sensor_cis_probe(client, 0, &sensor_peri);
 	if (ret) {
 		probe_info("%s: sensor_cis_probe ret(%d)\n", __func__, ret);
 		return ret;
