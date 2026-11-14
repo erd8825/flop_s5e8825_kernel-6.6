@@ -13,6 +13,8 @@
  *
  */
 
+#include <linux/pinctrl/consumer.h>
+
 #include "fingerprint.h"
 #include "gw9558x_common.h"
 
@@ -646,7 +648,7 @@ static int gw9558_probe_common(struct device *dev, struct gf_device *gf_dev)
 		goto gw9558_probe_spi_clk_register;
 	}
 	/* create class */
-	gf_dev->class = class_create(THIS_MODULE, GF_CLASS_NAME);
+	gf_dev->class = class_create(GF_CLASS_NAME);
 	if (IS_ERR(gf_dev->class)) {
 		pr_err("Failed to create class.\n");
 		retval = -ENODEV;
