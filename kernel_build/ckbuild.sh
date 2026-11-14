@@ -93,8 +93,8 @@ DO_TAR=1
 DO_ZIP=1
 
 ## Info message
-DEVICE="Galaxy A25 5G"
-CODENAME="a25x"
+DEVICE="Galaxy A53 5G"
+CODENAME="a53x"
 
 ## Secrets
 if [ -f "../chat_ci" ] && [ -f "../bot_token" ]; then
