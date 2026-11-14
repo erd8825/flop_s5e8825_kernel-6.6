@@ -32,6 +32,11 @@ case "$TARGET_DEVICE" in
         DEVICE="Galaxy A25 5G"
         CODENAME="a25x"
         ;;
+    a25x)
+        DEFAULT_DEFCONFIG="a53x_defconfig"
+        DEVICE="Galaxy A53 5G"
+        CODENAME="a53x"
+        ;;
     m34x)
         DEFAULT_DEFCONFIG="m34x_defconfig"
         DEVICE="Galaxy M34 5G"
