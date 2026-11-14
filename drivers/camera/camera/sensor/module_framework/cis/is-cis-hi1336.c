@@ -121,7 +121,7 @@ static void sensor_hi1336_cis_data_calculation(const struct sensor_pll_info_comp
 
 	dbg_sensor(1, "Fps: %d, max fps(%d)\n", frame_rate, cis_data->max_fps);
 	dbg_sensor(1, "min_frame_time(%d us)\n", cis_data->min_frame_us_time);
-	dbg_sensor(1, "Pixel rate(Kbps): %d\n", cis_data->pclk / 1000);
+	dbg_sensor(1, "Pixel rate(Kbps): %llu\n", cis_data->pclk / 1000);
 
 	/* Frame period calculation */
 	cis_data->frame_time = (cis_data->line_readOut_time * cis_data->cur_height / 1000);
@@ -902,7 +902,7 @@ int sensor_hi1336_cis_set_frame_duration(struct v4l2_subdev *subdev, u32 frame_d
 
 	frame_length_lines = (u16)((pix_rate_freq_khz * frame_duration) / (line_length_pck * 1000));
 
-	dbg_sensor(1, "[MOD:D:%d] %s, pix_rate_freq_khz(%#x) frame_duration = %d us,"
+	dbg_sensor(1, "[MOD:D:%d] %s, pix_rate_freq_khz(%#llx) frame_duration = %d us,"
 			KERN_CONT "(line_length_pck%#x), frame_length_lines(%#x)\n",
 			cis->id, __func__, pix_rate_freq_khz, frame_duration,
 			line_length_pck, frame_length_lines);
@@ -1056,7 +1056,7 @@ int sensor_hi1336_cis_set_exposure_time(struct v4l2_subdev *subdev, struct ae_pa
 		if (ret < 0)
 			goto p_err_unlock;
 
-	dbg_sensor(1, "[MOD:D:%d] %s, vsync_cnt(%d): pix_rate_freq_khz (%d),"
+	dbg_sensor(1, "[MOD:D:%d] %s, vsync_cnt(%d): pix_rate_freq_khz (%llu),"
 		KERN_CONT "line_length_pck(%d), frame_length_lines(%#x)\n", cis->id, __func__,
 		cis_data->sen_vsync_count, pix_rate_freq_khz, line_length_pck, cis_data->frame_length_lines);
 	dbg_sensor(1, "[MOD:D:%d] %s, vsync_cnt(%d): coarse_integration_time (%#x)\n",
@@ -1102,7 +1102,7 @@ int sensor_hi1336_cis_get_min_exposure_time(struct v4l2_subdev *subdev, u32 *min
 
 	pix_rate_freq_khz = cis_data->pclk / 1000;
 	if (pix_rate_freq_khz == 0) {
-		pr_err("[MOD:D:%d] %s, Invalid pix_rate_freq_khz(%d)\n", cis->id, __func__, pix_rate_freq_khz);
+		pr_err("[MOD:D:%d] %s, Invalid pix_rate_freq_khz(%llu)\n", cis->id, __func__, pix_rate_freq_khz);
 		goto p_err;
 	}
 	line_length_pck = cis_data->line_length_pck;
@@ -1153,7 +1153,7 @@ int sensor_hi1336_cis_get_max_exposure_time(struct v4l2_subdev *subdev, u32 *max
 
 	pix_rate_freq_khz = cis_data->pclk / 1000;
 	if (pix_rate_freq_khz == 0) {
-		pr_err("[MOD:D:%d] %s, Invalid pix_rate_freq_khz(%d)\n", cis->id, __func__, pix_rate_freq_khz);
+		pr_err("[MOD:D:%d] %s, Invalid pix_rate_freq_khz(%llu)\n", cis->id, __func__, pix_rate_freq_khz);
 		goto p_err;
 	}
 	line_length_pck = cis_data->line_length_pck;
@@ -1667,8 +1667,7 @@ static struct is_cis_ops cis_ops_hi1336 = {
 	.cis_check_rev_on_init = sensor_cis_check_rev_on_init,
 };
 
-int cis_hi1336_probe(struct i2c_client *client,
-	const struct i2c_device_id *id)
+int cis_hi1336_probe(struct i2c_client *client)
 {
 	int ret;
 	struct is_cis *cis;
@@ -1676,7 +1675,7 @@ int cis_hi1336_probe(struct i2c_client *client,
 	char const *setfile;
 	struct device_node *dnode = client->dev.of_node;
 
-	ret = sensor_cis_probe(client, id, &sensor_peri);
+	ret = sensor_cis_probe(client, 0, &sensor_peri);
 	if (ret) {
 		probe_info("%s: sensor_cis_probe ret(%d)\n", __func__, ret);
 		return ret;
