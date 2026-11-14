@@ -934,7 +934,7 @@ static ssize_t sx938x_normal_threshold_show(struct device *dev,
 		break;
 	}
 
-	return snprintf(buf, PAGE_SIZE, "%lu,%lu\n",
+	return snprintf(buf, PAGE_SIZE, "%u,%u\n",
 			(u32)threshold + (u32)hyst, (u32)threshold - (u32)hyst);
 }
 
@@ -1720,7 +1720,6 @@ static int sx938x_check_dependency(struct device *dev, int ic_num)
 static int sx938x_parse_dt(struct sx938x_p *data, struct device *dev)
 {
 	struct device_node *dNode = dev->of_node;
-	enum of_gpio_flags flags;
 	int reg_size = 0, ret = 0;
 	int i;
 
@@ -1729,29 +1728,29 @@ static int sx938x_parse_dt(struct sx938x_p *data, struct device *dev)
 
 	if (data->ic_num == MAIN_GRIP) {
 #if IS_ENABLED(CONFIG_SENSORS_COMMON_VDD_SUB)
-		data->gpio_nirq_sub = of_get_named_gpio_flags(dNode,
-							  "sx938x,nirq_gpio_sub", 0, &flags);
+		data->gpio_nirq_sub = of_get_named_gpio(dNode,
+							  "sx938x,nirq_gpio_sub", 0);
 		if (data->gpio_nirq_sub < 0)
 			GRIP_ERR("nirq_gpio_sub is null\n");
 		else
 			GRIP_INFO("get nirq_gpio_sub %d\n", data->gpio_nirq_sub);
 #endif
-		data->gpio_nirq = of_get_named_gpio_flags(dNode,
-							  "sx938x,nirq-gpio", 0, &flags);
+		data->gpio_nirq = of_get_named_gpio(dNode,
+							  "sx938x,nirq-gpio", 0);
 		ret = of_property_read_u32(dNode, "sx938x,unknown_sel", &data->unknown_sel);
 #if IS_ENABLED(CONFIG_SENSORS_SX9380_SUB)
 	} else if (data->ic_num == SUB_GRIP) {
-		data->gpio_nirq = of_get_named_gpio_flags(dNode, "sx938x_sub,nirq-gpio", 0, &flags);
+		data->gpio_nirq = of_get_named_gpio(dNode, "sx938x_sub,nirq-gpio", 0);
 		ret = of_property_read_u32(dNode, "sx938x_sub,unknown_sel", &data->unknown_sel);
 #endif
 #if IS_ENABLED(CONFIG_SENSORS_SX9380_SUB2)
 	} else if (data->ic_num == SUB2_GRIP) {
-		data->gpio_nirq = of_get_named_gpio_flags(dNode, "sx938x_sub2,nirq-gpio", 0, &flags);
+		data->gpio_nirq = of_get_named_gpio(dNode, "sx938x_sub2,nirq-gpio", 0);
 		ret = of_property_read_u32(dNode, "sx938x_sub2,unknown_sel", &data->unknown_sel);
 #endif
 #if IS_ENABLED(CONFIG_SENSORS_SX9380_WIFI)
 	} else if (data->ic_num == WIFI_GRIP) {
-		data->gpio_nirq = of_get_named_gpio_flags(dNode, "sx938x_wifi,nirq-gpio", 0, &flags);
+		data->gpio_nirq = of_get_named_gpio(dNode, "sx938x_wifi,nirq-gpio", 0);
 		ret = of_property_read_u32(dNode, "sx938x_wifi,unknown_sel", &data->unknown_sel);
 #endif
 	}
@@ -1772,18 +1771,18 @@ static int sx938x_parse_dt(struct sx938x_p *data, struct device *dev)
 	}
 
 	if (data->ic_num == MAIN_GRIP)
-		data->ldo_en = of_get_named_gpio_flags(dNode, "sx938x,ldo_en", 0, &flags);
+		data->ldo_en = of_get_named_gpio(dNode, "sx938x,ldo_en", 0);
 #if IS_ENABLED(CONFIG_SENSORS_SX9380_SUB)
 	if (data->ic_num == SUB_GRIP)
-		data->ldo_en = of_get_named_gpio_flags(dNode, "sx938x_sub,ldo_en", 0, &flags);
+		data->ldo_en = of_get_named_gpio(dNode, "sx938x_sub,ldo_en", 0);
 #endif
 #if IS_ENABLED(CONFIG_SENSORS_SX9380_SUB2)
 	if (data->ic_num == SUB2_GRIP)
-		data->ldo_en = of_get_named_gpio_flags(dNode, "sx938x_sub2,ldo_en", 0, &flags);
+		data->ldo_en = of_get_named_gpio(dNode, "sx938x_sub2,ldo_en", 0);
 #endif
 #if IS_ENABLED(CONFIG_SENSORS_SX9380_WIFI)
 	if (data->ic_num == WIFI_GRIP)
-		data->ldo_en = of_get_named_gpio_flags(dNode, "sx938x_wifi,ldo_en", 0, &flags);
+		data->ldo_en = of_get_named_gpio(dNode, "sx938x_wifi,ldo_en", 0);
 #endif
 
 	if (data->ldo_en < 0) {
@@ -1927,7 +1926,7 @@ static int sx938x_hall_notifier(struct notifier_block *nb,
 }
 #endif
 
-static int sx938x_probe(struct i2c_client *client, const struct i2c_device_id *id)
+static int sx938x_probe(struct i2c_client *client)
 {
 	int ret = -ENODEV;
 	struct sx938x_p *data = NULL;
@@ -2104,7 +2103,7 @@ exit:
 
 }
 
-static int sx938x_remove(struct i2c_client *client)
+static void sx938x_remove(struct i2c_client *client)
 {
 	struct sx938x_p *data = (struct sx938x_p *)i2c_get_clientdata(client);
 
@@ -2133,8 +2132,6 @@ static int sx938x_remove(struct i2c_client *client)
 	mutex_destroy(&data->read_mutex);
 
 	kfree(data);
-
-	return 0;
 }
 
 static int sx938x_suspend(struct device *dev)
