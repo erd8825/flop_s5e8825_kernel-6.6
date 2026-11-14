@@ -2596,7 +2596,7 @@ static int sm5714_fuelgauge_parse_dt(struct sm5714_fuelgauge_data *fuelgauge)
 		}
 	}
 
-	pdata->bat_gpio_cnt = of_gpio_named_count(np, "fuelgauge,bat_id_gpio");
+	pdata->bat_gpio_cnt = of_count_phandle_with_args(np, "fuelgauge,bat_id_gpio", "#gpio-cells");
 	/* not run if gpio gpio cnt is less than 1 */
 	if (pdata->bat_gpio_cnt > 0) {
 		pr_info("%s: Has %d bat_id_gpios\n", __func__, pdata->bat_gpio_cnt);

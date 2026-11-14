@@ -1945,8 +1945,7 @@ static const struct of_device_id sm5451_of_match_table[] = {
 MODULE_DEVICE_TABLE(of, sm5451_of_match_table);
 #endif /* CONFIG_OF */
 
-static int sm5451_charger_probe(struct i2c_client *i2c,
-			const struct i2c_device_id *id)
+static int sm5451_charger_probe(struct i2c_client *i2c)
 {
 	struct sm5451_charger *sm5451;
 	struct sm_dc_info *pps_dc, *x2bat_dc;
@@ -1960,7 +1959,7 @@ static int sm5451_charger_probe(struct i2c_client *i2c,
 	of_id = of_match_device(sm5451_of_match_table, &i2c->dev);
 	if (!of_id) {
 		dev_info(&i2c->dev, "sm5451-Charger matching on node name, compatible is preferred\n");
-		chip = (enum sm5451_chip_id)id->driver_data;
+		chip = (enum sm5451_chip_id)i2c_client_get_device_id(i2c)->driver_data;
 	} else {
 		chip = (enum sm5451_chip_id)of_id->data;
 	}
@@ -2116,7 +2115,7 @@ err_devmem:
 	return ret;
 }
 
-static int sm5451_charger_remove(struct i2c_client *i2c)
+static void sm5451_charger_remove(struct i2c_client *i2c)
 {
 	struct sm5451_charger *sm5451 = i2c_get_clientdata(i2c);
 
@@ -2129,8 +2128,6 @@ static int sm5451_charger_remove(struct i2c_client *i2c)
 	wakeup_source_unregister(sm5451->chg_ws);
 	sm_dc_destroy_instance(sm5451->pps_dc);
 	sm_dc_destroy_instance(sm5451->x2bat_dc);
-
-	return 0;
 }
 
 static void sm5451_charger_shutdown(struct i2c_client *i2c)
