@@ -1,0 +1,3371 @@
+
+/*
+ * Copyright (c) 2018 Samsung Electronics Co., Ltd.
+ *              http://www.samsung.com
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+*/
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interrupt-controller/s5e8825.h>
+#include <dt-bindings/clock/s5e8825.h>
+#include <dt-bindings/display/panel-display.h>
+#include <dt-bindings/camera/exynos_is_dt.h>
+#include <dt-bindings/battery/sec-battery.h>
+
+/ {
+	fragment@smd {
+		target-path = "/";
+
+		__overlay__ {
+
+			smd: samsung_mobile_device {
+				compatible = "simple-bus";
+
+				input_booster {
+					status = "okay";
+					compatible = "input_booster";
+					max_resource_count = "7";
+					max_cluster_count = "3";
+					#address-cells = <1>;
+					#size-cells = <0>;
+
+					/* Each Cpu Cluster Start Cpu */
+					cpu_cluster_policy = "7,4,0";
+
+					/* < CLUSTER2, CLUSTER1, CLUSTER0, MIF, INT, HMP, UCC> */
+					ib_release_values = "0,0,0,0,0,0,0";
+
+					/* Select Allowed Resource Index Group */
+					allowed_resources = "1,3,4";
+
+					booster_key@1 {
+						input_booster,label = "key";
+						input_booster,type = <0>;
+						input_booster,head_time = <500>;
+						input_booster,tail_time = <0>;
+
+						inputbooster,resource {
+							compatible = "resource";
+
+							resource@1 {
+								resource,label = "cluster1";
+								resource,value = <1536000 0>;
+							};
+
+							resource@4 {
+								resource,label = "mif";
+								resource,value = <0 0>;
+							};
+
+							resource@5 {
+								resource,label = "int";
+								resource,value = <0 0>;
+							};
+						};
+					};
+
+					booster_key@2 {
+						input_booster,label = "touchkey";
+						input_booster,type = <1>;
+						input_booster,head_time = <0>;
+						input_booster,tail_time = <200>;
+
+						inputbooster,resource {
+							compatible = "resource";
+
+							resource@1 {
+								resource,label = "cluster1";
+								resource,value = <1536000 0>;
+							};
+
+							resource@4 {
+								resource,label = "mif";
+								resource,value = <0 0>;
+							};
+
+							resource@5 {
+								resource,label = "int";
+								resource,value = <0 0>;
+							};
+						};
+					};
+
+					booster_key@3 {
+						input_booster,label = "touch";
+						input_booster,type = <2>;	/* BOOSTER_DEVICE_TOUCH */
+
+						/* Time table */
+						input_booster,head_time = <130>;
+						input_booster,tail_time = <500>;
+
+						inputbooster,resource {
+							compatible = "resource";
+
+							resource@1 {
+								resource,label = "cluster1";
+								resource,value = <1152000 1056000>;
+							};
+
+							resource@4 {
+								resource,label = "mif";
+								resource,value = <1014000 1014000>;
+							};
+
+							resource@5 {
+								resource,label = "int";
+								resource,value = <0 0>;
+							};
+						};
+					};
+
+					booster_key@4 {
+						input_booster,label = "multitouch";
+						input_booster,type = <3>;	/* BOOSTER_DEVICE_MULTITOUCH */
+
+						/* Time table */
+						input_booster,head_time = <1000>;
+						input_booster,tail_time = <500>;
+
+						inputbooster,resource {
+							compatible = "resource";
+
+							resource@1 {
+								resource,label = "cluster1";
+								resource,value = <1152000 1056000>;
+							};
+
+							resource@4 {
+								resource,label = "mif";
+								resource,value = <1014000 1014000>;
+							};
+
+							resource@5 {
+								resource,label = "int";
+								resource,value = <0 0>;
+							};
+						};
+					};
+
+					booster_key@5 {
+						input_booster,label = "keyboard";
+						input_booster,type = <4>;	/* BOOSTER_DEVICE_KEYBOARD */
+
+						/* Time table */
+						input_booster,head_time = <130>;
+						input_booster,tail_time = <0>;
+
+						inputbooster,resource {
+							compatible = "resource";
+
+							resource@1 {
+								resource,label = "cluster1";
+								resource,value = <1440000 1056000>;
+							};
+
+							resource@4 {
+								resource,label = "mif";
+								resource,value = <1014000 1014000>;
+							};
+
+							resource@5 {
+								resource,label = "int";
+								resource,value = <0 0>;
+							};
+						};
+					};
+
+					booster_key@6 {
+						input_booster,label = "mouse";
+						input_booster,type = <5>;	/* BOOSTER_DEVICE_MOUSE */
+
+						/* Time table */
+						input_booster,head_time = <130>;
+						input_booster,tail_time = <500>;
+
+						inputbooster,resource {
+							compatible = "resource";
+
+							resource@1 {
+								resource,label = "cluster1";
+								resource,value = <1440000 1056000>;
+							};
+
+							resource@4 {
+								resource,label = "mif";
+								resource,value = <1014000 1014000>;
+							};
+
+							resource@5 {
+								resource,label = "int";
+								resource,value = <0 0>;
+							};
+						};
+					};
+
+					booster_key@7 {
+						input_booster,label = "mouse_wheel";
+						input_booster,type = <6>;	/* BOOSTER_DEVICE_MOUSE */
+
+						/* Time table */
+						input_booster,head_time = <130>;
+						input_booster,tail_time = <0>;
+
+						inputbooster,resource {
+							compatible = "resource";
+
+							resource@1 {
+								resource,label = "cluster1";
+								resource,value = <1440000 0>;
+							};
+
+							resource@4 {
+								resource,label = "mif";
+								resource,value = <1014000 0>;
+							};
+
+							resource@5 {
+								resource,label = "int";
+								resource,value = <0 0>;
+							};
+						};
+					};
+
+					booster_key@8 {
+						input_booster,label = "pen_hover";
+						input_booster,type = <7>;	/* BOOSTER_DEVICE_MOUSE */
+
+						/* Time table */
+						input_booster,head_time = <130>;
+						input_booster,tail_time = <500>;
+
+						inputbooster,resource {
+							compatible = "resource";
+
+							resource@1 {
+								resource,label = "cluster1";
+								resource,value = <1440000 1056000>;
+							};
+
+							resource@4 {
+								resource,label = "mif";
+								resource,value = <0 0>;
+							};
+
+							resource@5 {
+								resource,label = "int";
+								resource,value = <0 0>;
+							};
+						};
+					};
+
+					booster_key@9 {
+						input_booster,label = "pen";
+						input_booster,type = <8>;	/* BOOSTER_DEVICE_MOUSE */
+
+						/* Time table */
+						input_booster,head_time = <200>;
+						input_booster,tail_time = <600>;
+
+						inputbooster,resource {
+							compatible = "resource";
+
+							resource@1 {
+								resource,label = "cluster1";
+								resource,value = <1728000 1152000>;
+							};
+
+							resource@4 {
+								resource,label = "mif";
+								resource,value = <1014000 1014000>;
+							};
+
+							resource@5 {
+								resource,label = "int";
+								resource,value = <0 0>;
+							};
+						};
+					};
+				};
+
+				kq-mesh {
+					compatible = "samsung,kq-mesh";
+					status = "okay";
+
+					features {
+					};
+				};
+
+				vib_info: vibrator_info {
+					status = "okay";
+					compatible = "samsung,vib-info";
+					functions = "";
+					samsung,intensities = <>;
+					samsung,haptic_intensities = <>;
+				};
+
+				sm5714_charger: sm5714-charger {
+					status = "disable";
+					compatible = "samsung,sm5714-charger";
+				};
+
+				sec_battery: battery {
+					battery,otg_name = "sm5714-otg";
+					battery,fgsrc_switch_name = "sm5714-fuelgauge"; /* Fuelgauge voltage source */
+					status = "okay";
+					compatible = "samsung,sec-battery";
+					battery,vendor = "Battery";
+					battery,charger_name = "sec-direct-charger";
+					battery,fuelgauge_name = "sm5714-fuelgauge";
+					battery,technology = <2>; /* POWER_SUPPLY_TECHNOLOGY_LION */
+					battery,chip_vendor = "LSI";
+					battery,batt_data_version = <1>;
+					battery,adc_check_count = <5>;
+					battery,temp_check_type = <SEC_BATTERY_TEMP_CHECK_TEMP>;
+					battery,usb_temp_check_type = <0x0>;
+					battery,chg_temp_check_type = <SEC_BATTERY_TEMP_CHECK_TEMP>;
+					battery,wpc_temp_check_type = <SEC_BATTERY_TEMP_CHECK_NONE>;
+					battery,lrp_temp_check_type = <0x0>;
+					battery,thermal_source = <SEC_BATTERY_THERMAL_SOURCE_ADC>;
+					battery,usb_thermal_source = <0x0>;
+					battery,chg_thermal_source = <SEC_BATTERY_THERMAL_SOURCE_ADC>;
+					battery,wpc_thermal_source = <SEC_BATTERY_THERMAL_SOURCE_NONE>; /* SEC_BATTERY_THERMAL_SOURCE_NONE */
+					battery,inbat_ocv_type =  <SEC_BATTERY_OCV_NONE>;
+					battery,polling_time = <10 30 30 30 3600>;
+					battery,cable_check_type = <SEC_BATTERY_CABLE_CHECK_PSY>;
+					battery,cable_source_type = <SEC_BATTERY_CABLE_SOURCE_EXTERNAL>;
+					battery,polling_type = <SEC_BATTERY_MONITOR_ALARM>; /* SEC_BATTERY_MONITOR_ALARM */
+					battery,monitor_initial_count = <0>;
+					battery,battery_check_type = <0>; /* SEC_BATTERY_CHECK_NONE */
+					battery,ovp_uvlo_check_type = <SEC_BATTERY_OVP_UVLO_CHGPOLLING>; /* SEC_BATTERY_OVP_UVLO_CHGPOLLING */
+					battery,temp_check_count = <1>;
+					battery,usb_protection_temp = <0x262>;
+					battery,temp_gap_bat_usb = <0xc8>;
+					battery,overheatlimit_threshold = <700>;
+					battery,overheatlimit_recovery = <680>;
+					battery,wire_warm_overheat_thresh = <500>;
+					battery,wire_normal_warm_thresh = <420>;
+					battery,wire_cool1_normal_thresh = <180>;
+					battery,wire_cool2_cool1_thresh = <150>;
+					battery,wire_cool3_cool2_thresh = <0x32>;
+					battery,wire_cold_cool3_thresh = <0>;
+					battery,wireless_warm_overheat_thresh = <500>;
+					battery,wireless_normal_warm_thresh = <420>;
+					battery,wireless_cool1_normal_thresh = <180>;
+					battery,wireless_cool2_cool1_thresh = <150>;
+					battery,wireless_cool3_cool2_thresh = <50>;
+					battery,wireless_cold_cool3_thresh = <0>;
+					battery,tx_high_threshold = <500>;
+					battery,tx_high_recovery = <450>;
+					battery,tx_low_threshold = <0>;
+					battery,tx_low_recovery = <50>;
+					battery,wire_warm_current = <0x6c7>;	/* Less than or equal to 0.72C */
+
+					/* DC 4390 AFC 3150 */
+					battery,wire_cool1_current = <0xa8c>;
+					battery,wire_cool2_current = <0x47e>;	/* 0.238C */
+					battery,wire_cool3_current = <450>;	/* 0.1C */
+					battery,wireless_warm_current = <1048>;		/* 0.24C */
+					battery,wireless_cool1_current = <3146>;	/* 0.72C */
+					battery,wireless_cool2_current = <1048>;	/* 0.24C */
+					battery,wireless_cool3_current = <437>;		/* 0.1C */
+					battery,full_check_type = <SEC_BATTERY_FULLCHARGED_FG_CURRENT>;
+					battery,full_check_type_2nd = <SEC_BATTERY_FULLCHARGED_FG_CURRENT>;
+					battery,full_check_count = <1>;
+					battery,chg_gpio_full_check = <0>;
+					battery,chg_polarity_full_check = <1>;
+					battery,chg_high_temp = <0x258>;
+					battery,chg_high_temp_recovery = <0x230>;
+					battery,chg_input_limit_current = <1000>;
+					battery,chg_charging_limit_current = <0x578>;
+
+					/* 45w pwr on, 45w pwr off, 25w pwr on, 25w pwr off */
+					battery,dchg_high_temp = <0x258>;
+					battery,dchg_high_temp_recovery = <0x230>;
+					battery,dchg_high_batt_temp = <0x190>; /* DISABLED */
+					battery,dchg_high_batt_temp_recovery = <0x17c>; /* DISABLED */
+					battery,dchg_input_limit_current = <1000>;
+					battery,dchg_charging_limit_current = <2000>;
+					battery,wpc_temp_control_source = <TEMP_CONTROL_SOURCE_BAT_THM>;
+					battery,wpc_high_temp = <400>;
+					battery,wpc_high_temp_recovery = <380>;
+					battery,wpc_input_limit_current = <800>;
+					battery,wpc_charging_limit_current = <1000>;
+					battery,wpc_temp_lcd_on_control_source = <TEMP_CONTROL_SOURCE_BAT_THM>;
+					battery,wpc_lcd_on_input_limit_current = <800>;
+					battery,wpc_store_high_temp = <360>;
+					battery,wpc_store_high_temp_recovery = <340>;
+					battery,wpc_store_charging_limit_current = <400>;
+					battery,wpc_store_lcd_on_high_temp = <360>;
+					battery,wpc_store_lcd_on_high_temp_rec = <300>;
+					battery,wpc_store_lcd_on_charging_limit_current = <400>;
+					battery,fcc_by_tx = <1200>;
+					battery,sleep_mode_limit_current = <800>;
+					battery,wc_full_input_limit_current = <100>;
+					battery,ta_alert_wa;
+					battery,mix_high_temp = <420>;
+					battery,mix_high_chg_temp = <500>;
+					battery,mix_high_temp_recovery = <390>;
+
+					/* battery,usb_conn_slope_avg = <9>; */
+					/* battery,enable_mix_v2; */
+					/* if you want to use mix_v2 concept, add "battery,enable_mix_v2;" */
+					battery,mix_v2_lrp_recov = <460>;
+					battery,mix_v2_lrp_cond = <480>;
+					battery,mix_v2_bat_cond = <480>;
+					battery,mix_v2_chg_cond = <0>;	/* 0 means no use chg thm condition */
+					battery,mix_v2_dchg_cond = <0>; /* 0 means no use dchg thm condition */
+					battery,full_condition_type = <(SEC_BATTERY_FULL_CONDITION_NOTIMEFULL | SEC_BATTERY_FULL_CONDITION_VCELL)>;
+					battery,full_condition_soc = <93>;
+
+					/* battery,full_condition_vcell = FV - 50mV set when variable is parsed */
+					battery,recharge_check_count = <1>;
+					battery,recharge_condition_type = <SEC_BATTERY_RECHARGE_CONDITION_VCELL>;
+					battery,recharge_condition_soc = <98>;
+
+					/* battery,recharge_condition_vcell = FV - 70mV set when variable is parsed */
+					battery,charging_reset_time = <0>;
+					battery,chg_float_voltage = <0x1144>;
+					battery,pre_afc_work_delay = <2000>;
+					battery,pre_wc_afc_work_delay = <4000>;
+					battery,pre_afc_input_current = <500>;
+					battery,pre_wc_afc_input_current = <500>;
+					battery,swelling_high_rechg_voltage = <4050>;
+
+					/*battery,swelling_low_rechg_voltage = FV - 150mA set when variable is parsed */
+					battery,siop_icl = <1200>;
+					battery,siop_fcc = <1800>;
+					battery,siop_hv_icl = <0x2a3>;
+					battery,siop_hv_icl_2nd = <550>;
+					battery,siop_hv_fcc = <1800>;
+					battery,siop_apdo_icl = <1000>;
+					battery,siop_apdo_fcc = <2000>;
+					battery,siop_wpc_icl = <600>;
+					battery,siop_wpc_fcc = <1000 500 100>; /* siop_level 70 10 0 */
+					battery,siop_hv_wpc_icl = <700>;
+					battery,siop_hv_wpc_fcc = <1000 500 100>; /* siop_level 70 10 0 */
+					battery,siop_store_hv_wpc_icl = <450>;
+					battery,store_mode_buckoff;
+
+					/* trig, recov */
+					battery,temp_table_LRP_45W = <385 365>;
+					battery,rp_current_rp1 = <500>;
+					battery,rp_current_rp2 = <1500>;
+					battery,rp_current_rp3 = <3000>;
+					battery,rp_current_rdu_rp3 = <2100>;
+					battery,rp_current_abnormal_rp3 = <1800>;
+					battery,pd_charging_charge_power = <15000>;
+					battery,max_charging_current = <0xa8c>;
+					battery,store_mode_charging_max = <70>;
+					battery,store_mode_charging_min = <60>;
+					battery,wireless_cc_cv = <85>;
+					battery,wireless_otg_input_current = <900>;
+					battery,age_data_cycle = <0x0 0x12c 0x190 0x2bc 0x3e8>;
+					battery,age_data_full_condition_soc = <93 92 91 90 89>;
+					battery,age_data_common_offset = <0x0 0x14 0x28 0x6e>;
+
+					/* battery,age_data_max_charging_current_offset = <0 100 200 300 400>; */
+					/* cycle, chg_float_voltage, recharge_condition_vcell, full_condition_vcell, full_condition_soc, step charging condition */
+					battery,age_data = <0x0 0x1144 0x10fe 0x1112 0x5d 0x12c 0x1130 0x10ea 0x10fe 0x5c 0x190 0x111c 0x10d6 0x10ea 0x5b 0x2bc 0x1108 0x10c2 0x10d6 0x5a 0x3e8 0x10d6 0x1090 0x10a4 0x59>;
+					battery,health_condition_cycle = <900 1200 1500>;
+					battery,health_condition_asoc = <0 0 0>; /* Default ASOC Disabled */
+					battery,max_input_voltage = <9000>; /* mV */
+					battery,max_input_current = <3000>;  /* mA */
+					battery,cisd_alg_index = <8>;
+					battery,cisd_max_voltage_thr = <5000>; /* batttery ovp dettection voltage */
+					battery,ignore_cisd_index = <0 0>;
+					battery,ignore_cisd_index_d = <0 80>; /* Do not use BUCK_OFF_PER_DAY, DROP_SENSOR_PER_DAY */
+					battery,expired_time = <0x26ac>; /* 95 + 60 minutes = 155 */
+					battery,recharging_expired_time = <5400>; /* 90 minutes */
+					battery,battery_full_capacity = <0x1194>;
+					battery,ttf_capacity = <0x1126>;
+					battery,cv_data = <0xd27 0x352 0x690 0xbed 0x35c 0x5ef 0xaf2 0x366 0x5bc 0x9ca 0x370 0x576 0x844 0x37a 0x52f 0x816 0x384 0x4d4 0x735 0x38e 0x470 0x727 0x398 0x40b 0x704 0x3a2 0x39c 0x68c 0x3ac 0x33e 0x5f9 0x3b6 0x2c5 0x566 0x3c0 0x24c 0x410 0x3ca 0x1d4 0x3bd 0x3d4 0x120 0x340 0x3de 0x6b 0x2c9 0x3e8 0x0>;
+					io-channels = <&s2mpu13_gpadc 0x2 &s2mpu13_gpadc 0x3>;
+					io-channel-names = "adc-temp", "adc-chg-temp", "n/a", "n/a", "n/a";
+					pinctrl-names = "default";
+					battery,dchg_temp_check_type = <SEC_BATTERY_TEMP_CHECK_TEMP>;
+					battery,dchg_thermal_source = <SEC_BATTERY_THERMAL_SOURCE_ADC>;
+					battery,dctp_by_cgtp;
+					battery,temp_table_adc = <0x133 0x168 0x1a5 0x1f8 0x23e 0x29e 0x2f9 0x37c 0x418 0x4c0 0x575 0x652 0x714 0x7f3 0x8d8 0x9b9 0xa9a 0xb6c 0xc32 0xce1 0xd85 0xe0d 0xe83>;
+					battery,temp_table_data = <
+						900 850 800 750 700 650 600 550 500 450
+						400 350 300 250 200 150 100 50 0 (-50)
+						(-100) (-150) (-200)
+						>;
+					battery,chg_temp_table_adc = <0x125 0x15d 0x198 0x1e6 0x22d 0x28d 0x2d7 0x360 0x3ff 0x49c 0x558 0x623 0x6e6 0x78e 0x8b4 0x975 0xa4b 0xac2 0xbd3 0xc7f 0xd4f 0xdee 0xe65>;
+					battery,chg_temp_table_data = <
+						900 850 800 750 700 650 600 550 500 450
+						400 350 300 250 200 150 100 50 0 (-50)
+						(-100) (-150) (-200)
+						>;
+					battery,full_condition_vcell = <0x1112>;
+					battery,recharge_condition_vcell = <0x10fe>;
+					battery,high_temp_float = <4200>;
+					battery,low_temp_float = <0x1144>;
+					battery,swelling_low_rechg_voltage = <0x10ae>;
+					battery,chg_ocp_current = <0>;
+					battery,max_charging_charge_power = <25000>; /* 25W */
+
+					/* step charging option */
+					battery,step_chg_type = <0>;
+
+					/* direct step charging option */
+					battery,dc_step_chg_type = <0xE9>;
+					battery,dc_step_chg_charge_power = <22000>;
+					battery,dc_step_chg_step = <3>;
+					battery,dc_step_chg_cond_vol = <0xfd2 0x109a 0x1144>;
+					battery,dc_step_chg_val_vfloat = <0xfd2 0x109a 0x1144>;
+					battery,dc_step_chg_val_iout = <0x12c0 0xfd2 0xe10>;
+					battery,dc_step_chg_iin_check_cnt = <3>;
+					battery,dc_step_chg_cond_soc = <0x19 0x41 0x64>; /* <25w 3step> STEP_CHARGING_CONDITION_SOC */
+					battery,standard_curr = <0xe10>;
+					battery,ttf_hv_charge_current = <0x992>;
+					battery,ttf_dc25_charge_current = <0xed8>;
+					battery,support_vpdo;
+					battery,d2d_check_type = <0x2>;
+				};
+
+				sec_abc {
+					compatible = "samsung,sec_abc";
+					status = "okay";
+
+					abc_spec_type1 {
+						module_list = "gpu", "gpu_qc", "gpu_qc", "camera", "camera", "vib";
+						name_list = "gpu_fault", "gpu_fault", "gpu_page_fault", "mipi_overflow", "i2c_fail", "int_gnd_short";
+						threshold_cnt = <20>, <2>, <20>, <1>, <1>, <25>;
+						threshold_time = <1200>, <1200>, <1200>, <0>, <0>, <5>;
+					};
+				};
+
+				abc_hub {
+					compatible = "samsung,abc_hub";
+					status = "okay";
+
+					bootc {
+						bootc,time_spec_user = <100000>; /* user binary user build */
+						bootc,time_spec_eng = <150000>; /* user binary eng build */
+						bootc,time_spec_fac = <100000>; /* factory binary */
+					};
+				};
+
+				hall_ic: hall_ic {
+					status = "okay";
+					compatible = "hall_ic";
+					pinctrl-names = "default";
+					pinctrl-0 = <&hall_irq &certify_hall_irq>;
+					hall_ic,debounce-interval = <0x32>;
+
+					hall: hall {
+						event = <0x15>;
+						gpios = <&gpa0 0x1 0x1>;
+					};
+
+					certify_hall: certify_hall {
+						event = <0x1b>;
+						gpios = <&gpa0 0x0 0x1>;
+					};
+				};
+
+				gw9558 {
+					compatible = "goodix,gw9558x";
+					reg = <0x0>;
+					spi-max-frequency = <0x17d7840>;
+					clocks = <&clock 0x4c3 &clock 0x4d5>;
+					clock-names = "gate_spi_clk", "ipclk_spi";
+					pinctrl-names = "default", "pins_poweron", "pins_poweroff";
+					pinctrl-0 = <&gw9558x_ldo &gw9558x_rst>;
+					pinctrl-1 = <&spi_fp_clk &spi_fp_cs &spi_fp_miso &spi_fp_mosi>;
+					pinctrl-2 = <&spi_fp_bus_inactive &spi_fp_miso_inactive>;
+					gpio-controller;
+					#gpio-cells = <0x2>;
+					goodix,gpio_pwr = <&gpp3 0x4 0x0>;
+					goodix,gpio_reset = <&gpc3 0x0 0x0>;
+					goodix,chip_id = "GW9558";
+					goodix,position = "11.81,0.00,9.10,9.10,14.80,14.80,12.00,12.00,5.00";
+					goodix,modelinfo = "A536";
+					goodix,rb = "800,235,-1,D8D8D8,8C8C8C";
+
+					controller-data {
+						cs-gpio = <&gpp0 7 0>;
+						samsung,spi-feedback-delay = <0>;
+						samsung,spi-chip-select-mode = <0>;
+					};
+				};
+
+				fixed_regulator0: fixed_regulator@0 {
+					compatible = "regulator-fixed";
+					regulator-name = "fixed_regulator0";
+					gpio = <&gpf1 0x0 0x0>;
+					pinctrl-names = "default";
+					pinctrl-0 = <&ldo_gpio0>;
+					enable-active-high;
+				};
+
+				dc_vibrator {
+					compatible = "samsung,dc_vibrator";
+					status = "okay";
+					dc_vib,motor_type = "COINDC";
+					dc_vib,regulator_name = "dc_vib";
+					dc_vib-supply = <&s_l21_reg>;
+				};
+
+				sm5714_fuelgauge: sm5714-fuelgauge {
+					status = "okay";
+					fuelgauge,fuel_alert_soc = <0x1>;
+					fuelgauge,capacity_max = <0x3e8>;
+					fuelgauge,capacity_max_margin = <0x12c>;
+					fuelgauge,capacity_min = <0x0>;
+					fuelgauge,capacity_calculation_type = <0x1f>;
+					fuelgauge,using_temp_compensation;
+					fuelgauge,low_temp_limit = <0x64>;
+					fuelgauge,using_hw_vempty;
+					fuelgauge,sw_v_empty_voltage = <0xc80>;
+					fuelgauge,sw_v_empty_voltage_cisd = <0xc1c>;
+					fuelgauge,sw_v_empty_recover_voltage = <0xd98>;
+					fuelgauge,capacity = <0x1388>;
+					fuelgauge,bat_id_gpio = <&s2mpu14_gpio 0x8 0x0 &s2mpu14_gpio 0x7 0x0>;
+
+					battery_params {
+						battery,id = <0x3>;
+						battery3,battery_type = <0x1144 0x2501>;
+						battery3,battery_table0 = <0x1400 0x1b3f 0x1c19 0x1ce4 0x1d61 0x1d7b 0x1d89 0x1d93 0x1dbe 0x1dee 0x1e42 0x1e5e 0x1e8d 0x1eb7 0x1f0e 0x1f40 0x1f8d 0x200b 0x206a 0x20d4 0x2146 0x21fd 0x2305 0x2400>;
+						battery3,battery_table1 = <0x0 0x99 0x199 0x319 0x499 0x599 0x799 0xb33 0xe33 0x1233 0x1c4c 0x2166 0x28e6 0x2e00 0x3599 0x3819 0x3a99 0x4233 0x4733 0x4c4c 0x514c 0x58e6 0x6400 0x6419>;
+						battery3,battery_table2 = <0x444b 0x3e40 0x3b3c 0x3738 0x3435 0x3334 0x3333 0x3233 0x444b 0x3e40 0x3b3c 0x3738 0x3435 0x3334 0x3333 0x3233>;
+						battery3,rs_value = <0x48 0x48 0x3800 0x10a 0x599 0x599 0x50>;
+						battery3,v_alarm = <0xc1c 0xc8>;
+						battery3,topoff = <0x2ee>;
+						battery3,i_cal = <0x1 0x0 0x800 0x800 0x0 0x0 0x800 0x825>;
+						battery3,v_cal = <0x1 0x0 0x0 0x0 0x0 0x18 0x0>;
+						battery3,temp_std = <0x19>;
+						battery3,tem_poff = <0xd48 0x32 0xcb2 0x32>;
+						battery3,aux_ctrl = <0x322 0x5800>;
+						battery3,data_ver = <0x4>;
+						battery3,v_max_table = <0x2305 0x22df 0x22b8 0x2290 0x222f>;
+						battery3,q_max_table = <0x2501 0x2463 0x23c4 0x2326 0x219a>;
+						battery1,battery_type = <0x1144 0x24ed>;
+						battery1,battery_table0 = <0x1400 0x1b41 0x1c27 0x1cd8 0x1d30 0x1d6b 0x1d7b 0x1d8e 0x1de3 0x1e0b 0x1e51 0x1e70 0x1eaa 0x1edd 0x1f1e 0x1f4c 0x1f97 0x1ffd 0x205f 0x20c8 0x213b 0x21f2 0x22fa 0x2400>;
+						battery1,battery_table1 = <0x0 0x80 0x199 0x319 0x433 0x533 0x64c 0xb80 0x1233 0x1766 0x1f4c 0x2480 0x2c4c 0x3180 0x36b3 0x394c 0x3be6 0x4119 0x464c 0x4b80 0x50b3 0x5880 0x6400 0x6419>;
+						battery1,battery_table2 = <0x444b 0x3e40 0x3b3c 0x3738 0x3435 0x3334 0x3333 0x3233 0x444b 0x3e40 0x3b3c 0x3738 0x3435 0x3334 0x3333 0x3233>;
+						battery1,rs_value = <0x48 0x48 0x3800 0x10a 0x599 0x599 0x50>;
+						battery1,v_alarm = <0xc1c 0xc8>;
+						battery1,topoff = <0x2ee>;
+						battery1,i_cal = <0x1 0x0 0x800 0x800 0x0 0x0 0x800 0x825>;
+						battery1,v_cal = <0x1 0x0 0x0 0x0 0x0 0x18 0x0>;
+						battery1,temp_std = <0x19>;
+						battery1,tem_poff = <0xd48 0x32 0xcb2 0x32>;
+						battery1,aux_ctrl = <0x322 0x5800>;
+						battery1,data_ver = <0x2>;
+						battery1,v_max_table = <0x22fa 0x22d4 0x22ad 0x2286 0x2225>;
+						battery1,q_max_table = <0x24ed 0x2449 0x23a3 0x22ff 0x2163>;
+						battery2,battery_type = <0x1144 0x23fd>;
+						battery2,battery_table0 = <0x1400 0x1b56 0x1c21 0x1d02 0x1d48 0x1d73 0x1d8a 0x1d92 0x1db7 0x1df2 0x1e4d 0x1e6c 0x1ea5 0x1ed6 0x1f14 0x1f47 0x1f8d 0x1fd5 0x2030 0x20d5 0x2151 0x21d4 0x22e7 0x2400>;
+						battery2,battery_table1 = <0x0 0x99 0x1b3 0x3cc 0x4e6 0x600 0x9cc 0xc80 0xf33 0x1499 0x1f66 0x24cc 0x2ce6 0x324c 0x37b3 0x3a66 0x3d19 0x3fcc 0x4533 0x4d4c 0x52b3 0x5819 0x6400 0x6419>;
+						battery2,battery_table2 = <0x444b 0x3e40 0x3b3c 0x3738 0x3435 0x3334 0x3333 0x3233 0x444b 0x3e40 0x3b3c 0x3738 0x3435 0x3334 0x3333 0x3233>;
+						battery2,rs_value = <0x48 0x48 0x3800 0x10a 0x599 0x599 0x50>;
+						battery2,v_alarm = <0xc1c 0xc8>;
+						battery2,topoff = <0x2ee>;
+						battery2,i_cal = <0x1 0x0 0x800 0x800 0x0 0x0 0x808 0x825>;
+						battery2,v_cal = <0x1 0x0 0x0 0x1 0x0 0x0 0x0>;
+						battery2,temp_std = <0x19>;
+						battery2,tem_poff = <0xd48 0x32 0xcb2 0x32>;
+						battery2,aux_ctrl = <0x322 0x5800>;
+						battery2,data_ver = <0x2>;
+						battery2,v_max_table = <0x22e7 0x22c0 0x229a 0x2274 0x2214>;
+						battery2,q_max_table = <0x23fd 0x2344 0x228c 0x21d4 0x2063>;
+						battery0,battery_type = <0x1144 0x24b3>;
+						battery0,battery_table0 = <0x1400 0x1b21 0x1bfe 0x1ccd 0x1d51 0x1d79 0x1d86 0x1d96 0x1dbb 0x1df4 0x1e06 0x1e4e 0x1e93 0x1ef8 0x1f40 0x1f77 0x1fc6 0x1ff9 0x205c 0x20c8 0x213e 0x21fb 0x2306 0x2400>;
+						battery0,battery_table1 = <0x0 0x80 0x180 0x319 0x4b3 0x5b3 0x74c 0xc19 0xeb3 0x1400 0x1699 0x1e80 0x2900 0x3399 0x38cc 0x3b80 0x3e19 0x40b3 0x4600 0x4b4c 0x5080 0x5866 0x6400 0x6419>;
+						battery0,battery_table2 = <0x444b 0x3e40 0x3b3c 0x3738 0x3435 0x3334 0x3333 0x3233 0x444b 0x3e40 0x3b3c 0x3738 0x3435 0x3334 0x3333 0x3233>;
+						battery0,rs_value = <0x48 0x48 0x3800 0x10a 0x599 0x599 0x50>;
+						battery0,v_alarm = <0xc1c 0xc8>;
+						battery0,topoff = <0x2ee>;
+						battery0,i_cal = <0x1 0x0 0x800 0x800 0x0 0x0 0x800 0x825>;
+						battery0,v_cal = <0x1 0x0 0x0 0x0 0x0 0x18 0x0>;
+						battery0,temp_std = <0x19>;
+						battery0,tem_poff = <0xd48 0x32 0xcb2 0x32>;
+						battery0,aux_ctrl = <0x322 0x5800>;
+						battery0,data_ver = <0x2>;
+						battery0,v_max_table = <0x2306 0x22de 0x22b7 0x228f 0x222c>;
+						battery0,q_max_table = <0x24b3 0x240e 0x2369 0x2326 0x212a>;
+					};
+				};
+
+				sec-direct-charger {
+					status = "okay";
+					compatible = "samsung,sec-direct-charger";
+					charger,battery_name = "battery";
+					charger,main_charger = "sm5714-charger";
+					charger,direct_charger = "sm5451-charger";
+					charger,dchg_min_current = <2000>;
+					charger,ta_alert_wa;
+				};
+
+				pass-through {
+					start_delay = <5000>; /* msec */
+					init_delay = <5000>; /* msec */
+					min_cap = <200>; /* 0.1 % */
+					fixed_sc_cap = <900>; /* 0.1 % */
+					max_icl = <3000>; /* mA */
+					vfloat = <0x1144>;
+				};
+
+				sec_battery_cable: cable-info {
+					default_input_current = <1800>;
+					default_charging_current = <2100>;
+					full_check_current_1st = <0x2ee>;
+					full_check_current_2nd = <250>;
+
+					current_group_1 {
+						cable_number = <
+							SEC_BATTERY_CABLE_PREPARE_TA
+							SEC_BATTERY_CABLE_PDIC
+							SEC_BATTERY_CABLE_OTG
+							SEC_BATTERY_CABLE_LAN_HUB
+							SEC_BATTERY_CABLE_POWER_SHARING>;
+						input_current = <500>;
+						charging_current = <500>;
+					};
+
+					current_group_2 {
+						cable_number = <
+							SEC_BATTERY_CABLE_HMT_CHARGE
+							SEC_BATTERY_CABLE_SMART_OTG>;
+						input_current = <1000>;
+						charging_current = <1000>;
+					};
+
+					current_group_3 {
+						cable_number = <
+							SEC_BATTERY_CABLE_USB_CDP
+							SEC_BATTERY_CABLE_SMART_NOTG>;
+						input_current = <1500>;
+						charging_current = <1500>;
+					};
+
+					current_group_4 {
+						cable_number = <SEC_BATTERY_CABLE_9V_TA SEC_BATTERY_CABLE_9V_ERR
+							SEC_BATTERY_CABLE_9V_UNKNOWN SEC_BATTERY_CABLE_QC20 SEC_BATTERY_CABLE_QC30>;
+						input_current = <1650>;
+
+						/*
+						* cable_number = <SEC_BATTERY_CABLE_9V_TA SEC_BATTERY_CABLE_9V_ERR
+						* SEC_BATTERY_CABLE_9V_UNKNOWN SEC_BATTERY_CABLE_QC20 SEC_BATTERY_CABLE_QC30>;
+						*/
+						charging_current = <0xa8c>;
+					};
+
+					current_group_5 {
+						cable_number = <SEC_BATTERY_CABLE_12V_TA>;
+						input_current = <1650>;
+
+						/* cable_number = <SEC_BATTERY_CABLE_12V_TA>; */
+						charging_current = <0xa8c>;
+					};
+
+					current_group_6 {
+						cable_number = <
+							SEC_BATTERY_CABLE_WIRELESS
+							SEC_BATTERY_CABLE_PMA_WIRELESS
+							SEC_BATTERY_CABLE_WIRELESS_STAND
+							SEC_BATTERY_CABLE_WIRELESS_VEHICLE
+							SEC_BATTERY_CABLE_WIRELESS_FAKE>;
+						input_current = <800>;
+						charging_current = <2350>;
+					};
+
+					current_group_7 {
+						cable_number = <SEC_BATTERY_CABLE_WIRELESS_PACK>;
+						input_current = <700>;
+						charging_current = <2350>;
+					};
+
+					current_group_8 {
+						cable_number = <SEC_BATTERY_CABLE_HMT_CONNECTED>;
+						input_current = <1000>;
+						charging_current = <450>;
+					};
+
+					current_group_9 {
+						cable_number = <SEC_BATTERY_CABLE_HV_TA_CHG_LIMIT>;
+						input_current = <1800>;
+						charging_current = <1800>;
+					};
+
+					current_group_10 {
+						cable_number = <
+							SEC_BATTERY_CABLE_HV_WIRELESS
+							SEC_BATTERY_CABLE_WIRELESS_HV_PACK
+							SEC_BATTERY_CABLE_WIRELESS_HV_STAND
+							SEC_BATTERY_CABLE_WIRELESS_HV_VEHICLE
+							SEC_BATTERY_CABLE_HV_WIRELESS_20_LIMIT>;
+						input_current = <650>;
+						charging_current = <2350>;
+					};
+
+					current_group_11 {
+						cable_number = <
+							SEC_BATTERY_CABLE_PREPARE_WIRELESS_HV
+							SEC_BATTERY_CABLE_PREPARE_WIRELESS_20>;
+						input_current = <500>;
+						charging_current = <1200>;
+					};
+
+					current_group_12 {
+						cable_number = <
+							SEC_BATTERY_CABLE_NONE
+							SEC_BATTERY_CABLE_USB
+							SEC_BATTERY_CABLE_TIMEOUT>;
+						input_current = <475>;
+						charging_current = <550>;
+					};
+
+					current_group_13 {
+						cable_number = <SEC_BATTERY_CABLE_HV_WIRELESS_20>;
+						input_current = <1200>;
+						charging_current = <2350>;
+					};
+
+					current_group_14 {
+						cable_number = <SEC_BATTERY_CABLE_WIRELESS_TX>;
+						input_current = <800>;
+						charging_current = <2350>;
+					};
+				};
+
+				sec_battery_wireless_power_info: wireless-power-info {
+					count = <0x9>;
+
+					current_group_0 {
+						wireless_power_class = <2>;
+						vout = <9000>;
+						input_current_limit = <830>;
+						fast_charging_current = <3150>;
+						ttf_charge_current = <1500>;
+						rx_power = <7500>;
+					};
+
+					current_group_1 {
+						wireless_power_class = <2>;
+						vout = <10000>;
+						input_current_limit = <750>;
+						fast_charging_current = <3150>;
+						ttf_charge_current = <1500>;
+						rx_power = <7500>;
+					};
+
+					current_group_2 {
+						wireless_power_class = <2>;
+						vout = <11000>;
+						input_current_limit = <680>;
+						fast_charging_current = <3150>;
+						ttf_charge_current = <1500>;
+						rx_power = <7500>;
+					};
+
+					current_group_3 {
+						wireless_power_class = <2>;
+						vout = <12000>;
+						input_current_limit = <625>;
+						fast_charging_current = <3150>;
+						ttf_charge_current = <1500>;
+						rx_power = <7500>;
+					};
+
+					current_group_4 {
+						wireless_power_class = <2>;
+						vout = <9000>;
+						input_current_limit = <1330>;
+						fast_charging_current = <3150>;
+						ttf_charge_current = <2175>;
+						rx_power = <12000>;
+					};
+
+					current_group_5 {
+						wireless_power_class = <2>;
+						vout = <11000>;
+						input_current_limit = <1090>;
+						fast_charging_current = <3150>;
+						ttf_charge_current = <2100>;
+						rx_power = <12000>;
+					};
+
+					current_group_6 {
+						wireless_power_class = <2>;
+						vout = <12000>;
+						input_current_limit = <1000>;
+						fast_charging_current = <3150>;
+						ttf_charge_current = <2100>;
+						rx_power = <12000>;
+					};
+
+					current_group_7 {
+						wireless_power_class = <2>;
+						vout = <11000>;
+						input_current_limit = <1360>;
+						fast_charging_current = <3150>;
+						ttf_charge_current = <2300>;
+						rx_power = <15000>;
+					};
+
+					current_group_8 {
+						wireless_power_class = <2>;
+						vout = <12000>;
+						input_current_limit = <1250>;
+						fast_charging_current = <3150>;
+						ttf_charge_current = <2300>;
+						rx_power = <15000>;
+					};
+				};
+			};
+		};
+	};
+};
+
+/ {
+	fragment@freq_hop {
+		target-path = "/";
+
+		__overlay__ {
+
+			a53x_freq_hop_table: a53x_freq_hop_table {
+
+				tb1 {
+					id = <1>;
+					range = <0 0>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb2 {
+					id = <2>;
+					range = <0 0>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb3 {
+					id = <3>;
+					range = <0 0>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb4 {
+					id = <4>;
+					range = <0 0>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb5 {
+					id = <11>;
+					range = <10562 10838>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb6 {
+					id = <12>;
+					range = <0x25be 0x261a>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb7 {
+					id = <0xc>;
+					range = <0x261b 0x26d2>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb8 {
+					id = <0xd>;
+					range = <0x48a 0x4a3>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb9 {
+					id = <0xd>;
+					range = <0x4a4 0x5e9>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb10 {
+					id = <0xe>;
+					range = <0x601 0x6ca>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb11 {
+					id = <0xf>;
+					range = <0x1105 0x116a>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb12 {
+					id = <17>;
+					range = <0x8bd 0x926>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb13 {
+					id = <0x11>;
+					range = <0x927 0xa03>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb14 {
+					id = <0x12>;
+					range = <0xb79 0xc0f>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb15 {
+					id = <0x12>;
+					range = <0xc10 0xc10>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb16 {
+					id = <0x5b>;
+					range = <0x0 0x257>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				//				tb15 { id = <LB01>; range = <0 495>; dsi_freq = <898000>; osc_freq = <94500>; };
+				//				tb16 { id = <LB01>; range = <496 599>; dsi_freq = <898000>; osc_freq = <96500>; };
+				tb17 {
+
+					//				tb15 { id = <LB01>; range = <0 495>; dsi_freq = <898000>; osc_freq = <94500>; };
+					//				tb16 { id = <LB01>; range = <496 599>; dsi_freq = <898000>; osc_freq = <96500>; };
+					id = <92>;
+
+					//				tb15 { id = <LB01>; range = <0 495>; dsi_freq = <898000>; osc_freq = <94500>; };
+					//				tb16 { id = <LB01>; range = <496 599>; dsi_freq = <898000>; osc_freq = <96500>; };
+					range = <0x258 0x329>;
+
+					//				tb15 { id = <LB01>; range = <0 495>; dsi_freq = <898000>; osc_freq = <94500>; };
+					//				tb16 { id = <LB01>; range = <496 599>; dsi_freq = <898000>; osc_freq = <96500>; };
+					dsi_freq = <0x1126a0>;
+
+					//				tb15 { id = <LB01>; range = <0 495>; dsi_freq = <898000>; osc_freq = <94500>; };
+					//				tb16 { id = <LB01>; range = <496 599>; dsi_freq = <898000>; osc_freq = <96500>; };
+					osc_freq = <0x1baa08>;
+				};
+
+				tb18 {
+					id = <92>;
+					range = <0x32a 0x4af>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb19 {
+					id = <93>;
+					range = <0x4b0 0x4fa>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb20 {
+					id = <93>;
+					range = <0x4fb 0x79d>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb21 {
+					id = <0x5e>;
+					range = <0x79e 0x95f>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb22 {
+					id = <0x5f>;
+					range = <0x960 0xa59>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb23 {
+					id = <0x61>;
+					range = <0xabe 0xba8>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb24 {
+					id = <0x61>;
+					range = <0xba9 0xd79>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb25 {
+					id = <0x62>;
+					range = <0xd7a 0xebe>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb26 {
+					id = <0x62>;
+					range = <0xebf 0xed7>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb27 {
+					id = <0x66>;
+					range = <0x1392 0x143b>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb28 {
+					id = <0x67>;
+					range = <0x143c 0x149f>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb29 {
+					id = <0x68>;
+					range = <0x14a0 0x1503>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb30 {
+					id = <0x6b>;
+					range = <0x1662 0x16d9>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb31 {
+					id = <0x6c>;
+					range = <0x16da 0x176f>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb32 {
+					id = <0x6d>;
+					range = <0x1770 0x1805>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb33 {
+					id = <0x6e>;
+					range = <0x1806 0x191d>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb34 {
+					id = <0x6e>;
+					range = <0x191e 0x1931>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb35 {
+					id = <0x6f>;
+					range = <0x1932 0x19c7>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb36 {
+					id = <0x73>;
+					range = <0x1f68 0x2039>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb37 {
+					id = <0x73>;
+					range = <0x203a 0x21f1>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb38 {
+					id = <0x74>;
+					range = <0x21f2 0x234f>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb39 {
+					id = <0x76>;
+					range = <0x23fa 0x25bb>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb40 {
+					id = <0x77>;
+					range = <0x25bc 0x2629>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb41 {
+					id = <0x78>;
+					range = <0x262a 0x268d>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb42 {
+					id = <0x7a>;
+					range = <0x26c0 0x2877>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb43 {
+					id = <0x7c>;
+					range = <0x8d68 0x8dfd>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb44 {
+					id = <0x80>;
+					range = <0x9376 0x9564>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb45 {
+					id = <0x80>;
+					range = <0x9565 0x9569>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb46 {
+					id = <0x81>;
+					range = <0x956a 0x96f9>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb47 {
+					id = <0x82>;
+					range = <0x96fa 0x98a2>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb48 {
+					id = <0x82>;
+					range = <0x98a3 0x9992>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb49 {
+					id = <0x82>;
+					range = <0x9993 0x9ae1>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb50 {
+					id = <0x83>;
+					range = <0x9ae2 0x9b3b>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb51 {
+					id = <0x83>;
+					range = <0x9b3c 0x9fb4>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb52 {
+					id = <0x83>;
+					range = <0x9fb5 0xa0a4>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb53 {
+					id = <0x83>;
+					range = <0xa0a5 0xa275>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb54 {
+					id = <0x84>;
+					range = <0xa276 0xa46f>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb55 {
+					id = <0x84>;
+					range = <0xa470 0xa55f>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb56 {
+					id = <0x84>;
+					range = <0xa560 0xa9d8>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb57 {
+					id = <0x84>;
+					range = <0xa9d9 0xaa45>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb58 {
+					id = <0x8a>;
+					range = <0xd7c8 0xd94e>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb59 {
+					id = <0x8a>;
+					range = <0xd94f 0xda3e>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb60 {
+					id = <0x8a>;
+					range = <0xda3f 0xdda3>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb61 {
+					id = <0x9c>;
+					range = <0x10384 0x10707>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb62 {
+					id = <0xa1>;
+					range = <0x10bea 0x10d47>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb63 {
+					id = <0x33>;
+					range = <0x0 0x0>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb64 {
+					id = <0x34>;
+					range = <0x0 0x0>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb65 {
+					id = <0x35>;
+					range = <0x0 0x0>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb66 {
+					id = <0x36>;
+					range = <0x0 0x0>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb67 {
+					id = <0x37>;
+					range = <0x0 0x0>;
+					dsi_freq = <0x112a88>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb68 {
+					id = <0x38>;
+					range = <0x0 0x0>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb69 {
+					id = <0x3d>;
+					range = <0x0 0x0>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb70 {
+					id = <0x3e>;
+					range = <0x0 0x0>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb71 {
+					id = <0x47>;
+					range = <0x0 0x0>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb72 {
+					id = <0x104>;
+					range = <0x2a6e8 0x2ba5c>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb73 {
+					id = <0x107>;
+					range = <0x2d2a8 0x2e1d0>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb74 {
+					id = <0x107>;
+					range = <0x2e1d1 0x2ecc0>;
+					dsi_freq = <0x1126a0>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb75 {
+					id = <0x107>;
+					range = <0x2ecc1 0x2edec>;
+					dsi_freq = <0x112a88>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb76 {
+					id = <0x11b>;
+					range = <0x25030 0x27344>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+
+				tb77 {
+					id = <0x146>;
+					range = <0x1e208 0x1fd4c>;
+					dsi_freq = <0x10e820>;
+					osc_freq = <0x1baa08>;
+				};
+			};
+		};
+	};
+};
+
+/ {
+	fragment@dsim_freq {
+		target-path = "/";
+
+		__overlay__ {
+
+			dsim_freq_1108: dsim_freq_1108 {
+				hs-clk = <0x454>;
+				pmsk = <0x2 0xaa 0x2 0x7627 0xd 0x4 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0>;
+				cmd_underrun_lp_ref = <0x83b>;
+			};
+
+			dsim_freq_1124: dsim_freq_1124 {
+				hs-clk = <0x464>;
+				pmsk = <0x2 0xad 0x2 0x2c4f 0xd 0x4 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0>;
+				cmd_underrun_lp_ref = <0x888>;
+			};
+
+			dsim_freq_1125: dsim_freq_1125 {
+				hs-clk = <0x465>;
+				pmsk = <0x2 0xad 0x2 0x13b1 0xd 0x4 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0>;
+				cmd_underrun_lp_ref = <0x88d>;
+			};
+		};
+	};
+};
+
+/ {
+	fragment@panel_drv {
+		target-path = "/";
+
+		__overlay__ {
+
+			ffc_1108: ffc_1108 {
+				osc = <0x2c434>;
+				hs-clk = <0x454>;
+				command = [c5 0d 10 80 45 53 c7];
+			};
+
+			ffc_1124: ffc_1124 {
+				osc = <0x2c434>;
+				hs-clk = <0x464>;
+				command = [c5 0d 10 80 45 52 96];
+			};
+
+			ffc_1125: ffc_1125 {
+				osc = <0x2c434>;
+				hs-clk = <0x465>;
+				command = [c5 0d 10 80 45 52 83];
+			};
+
+			s6e3fc3: s6e3fc3_ddi {
+				id = <0x1083>;
+				mode = <0x2>;
+				resolution = <0x438 0x960>;
+				size = <0x43 0x96>;
+				timing,refresh = <0x3c>;
+				timing,h-porch = <0x2 0x2 0x2>;
+				timing,v-porch = <0xf 0x8 0x1>;
+				timing,dsi-hs-clk = <0x454>;
+				timing,pmsk = <0x2 0xaa 0x2 0x7627 0xd 0x4 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0>;
+				timing,dsi-escape-clk = <0x14>;
+				mic_en = <0x0>;
+				mic_ratio = <0x2>;
+				mic_ver = <0x2>;
+				type_of_ddi = <0x0>;
+				dsc_en = <0x1>;
+				dsc_cnt = <0x1>;
+				dsc_slice_num = <0x2>;
+				dsc_slice_h = <0x28>;
+				data_lane = <0x4>;
+				cmd_underrun_cnt = <0x26cf>;
+				mres_en = <0x1>;
+				mres_number = <0x1>;
+				mres_width = <0x438>;
+				mres_height = <0x960>;
+				mres_dsc_width = <0x21c>;
+				mres_dsc_height = <0x28>;
+				mres_dsc_en = <0x1>;
+				default_mode = <0x1>;
+				display_mode = <0x438 0x960 0x78 0x83b 0x1 0x21c 0x28 0x438 0x960 0x3c 0x1f37 0x1 0x21c 0x28>;
+				hdr_num = <0x0>;
+				color_mode = <0x0 0x7 0x9>;
+				dynamic_mipi_tbl = <&dsim_freq_1108 &dsim_freq_1124 &dsim_freq_1125>;
+				dynamic_mipi_ffc0 = <&ffc_1108 &ffc_1124 &ffc_1125>;
+			};
+
+			s6e3fc3_v2: s6e3fc3_v2_ddi {
+				id = <0x800004>;
+				mode = <0x2>;
+				resolution = <0x438 0x960>;
+				size = <0x46 0x9b>;
+				timing,refresh = <0x3c>;
+				timing,h-porch = <0x2 0x2 0x2>;
+				timing,v-porch = <0xf 0x8 0x1>;
+				timing,dsi-hs-clk = <0x67c>;
+				timing,pmsk = <0x4 0xff 0x1 0x0 0xd 0x4 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0>;
+				timing,dsi-escape-clk = <0x14>;
+				mic_en = <0x0>;
+				mic_ratio = <0x0>;
+				mic_ver = <0x0>;
+				type_of_ddi = <0x0>;
+				dsc_en = <0x1>;
+				dsc_cnt = <0x1>;
+				dsc_slice_num = <0x2>;
+				dsc_slice_h = <0x28>;
+				data_lane = <0x4>;
+				cmd_underrun_cnt = <0x26cf>;
+				mres_en = <0x1>;
+				mres_number = <0x1>;
+				mres_width = <0x438>;
+				mres_height = <0x960>;
+				mres_dsc_width = <0x21c>;
+				mres_dsc_height = <0x28>;
+				mres_dsc_en = <0x1>;
+				default_mode = <0x1>;
+				display_mode = <0x438 0x960 0x5a 0x13e5 0x1 0x21c 0x28 0x438 0x960 0x3c 0x26cf 0x1 0x21c 0x28>;
+				hdr_num = <0x0>;
+			};
+
+			s6e3fc3_m34x_ddi: s6e3fc3_m34x_ddi {
+				size = <0x46 0x95>;
+				hdr_num = <0x0>;
+			};
+
+			mafpc_0: mafpc_0 {
+				compatible = "samsung,panel-mafpc";
+				status = "okay";
+			};
+
+			panel_drv_0: panel_drv_0 {
+				status = "okay";
+				compatible = "samsung,panel-drv";
+				panel,id = <0>;
+				pinctrl-names = "default";
+				pinctrl-0 = <&disp_rst_default &disp_det_default &conn_det_default &disp_te_default>;
+
+				s6e3fc3_a53x_power_ctrl: s6e3fc3_a53x_power_ctrl {
+
+					actions {
+
+						fc3_a53x_vci_on: vci-on {
+							type = <0x3>;
+							reg = <&ddi_vci>;
+						};
+
+						fc3_a53x_vdd3_on: vdd3-on {
+							type = <0x3>;
+							reg = <&ddi_vdd3>;
+						};
+
+						fc3_a53x_vci_off: vci-off {
+							type = <0x4>;
+							reg = <&ddi_vci>;
+						};
+
+						fc3_a53x_vdd3_off: vdd3-off {
+							type = <0x4>;
+							reg = <&ddi_vdd3>;
+						};
+
+						fc3_a53x_delay_1ms: delay-1ms {
+							type = <0x1>;
+							value = <0x1>;
+						};
+
+						fc3_a53x_delay_10ms: delay-10ms {
+							type = <0x1>;
+							value = <0xa>;
+						};
+
+						fc3_a53x_reset_high: reset-high {
+							type = <0x7>;
+							gpio = <&disp_reset>;
+						};
+
+						fc3_a53x_reset_low: reset-low {
+							type = <0x8>;
+							gpio = <&disp_reset>;
+						};
+					};
+
+					sequences {
+						panel_boot_on = <&fc3_a53x_vci_on &fc3_a53x_vdd3_on>;
+						panel_power_on = <&fc3_a53x_vci_on &fc3_a53x_vdd3_on &fc3_a53x_delay_10ms &fc3_a53x_reset_high &fc3_a53x_delay_10ms>;
+						panel_power_off = <&fc3_a53x_reset_low &fc3_a53x_delay_1ms &fc3_a53x_vci_off &fc3_a53x_delay_10ms &fc3_a53x_vdd3_off>;
+					};
+				};
+
+				panels {
+
+					s6e3fc3_a53x: s6e3fc3_a53x {
+						ddi = <&s6e3fc3>;
+						display-mode = <&a53x_panel_display_modes>;
+						power-ctrl = <&s6e3fc3_a53x_power_ctrl>;
+						freq-hop = <&a53x_freq_hop_table>;
+						dqe-suffix = "s6e3fc3_a53x";
+						id-mask = <0x0 0x0>;
+					};
+				};
+
+				panel-lut {
+					panel_0 = <&s6e3fc3_a53x>;
+				};
+
+				gpios {
+
+					disp_reset: disp-reset {
+						gpios = <&gpc7 0 1>;	/* ACTIVE_LOW */
+						dir = <0>;  /* OUT */
+						irq-type = <0x0>;   /* NONE */
+					};
+
+					disp_det: disp-det {
+						gpios = <&gpp2 6 1>;  //0:NOK(active), 1:OK
+						dir = <1>;  /* IN */
+						irq-type = <0x2>;   /* FALLING EDGE */
+
+						irq-pend {
+							reg = <0x0 0x15850A34 0x0>;
+							bit = <0x2>;
+						};
+					};
+
+					conn_det: conn-det {
+						gpios = <&gpa0 2 0>;
+						dir = <1>;
+						irq-type = <0x00002001>;	//RISING EDGE | ONE_SHOT
+					};
+
+					pcd: pcd {
+						gpios = <&gpa0 4 1>;
+						dir = <1>;				/* IN */
+						irq-type = <0x2>;   /* FALLING EDGE */
+					};
+
+					disp_te: disp-te {
+						gpios = <&gpg0 1 0>;
+						dir = <1>;				/* IN */
+						irq-type = <0x0>;   /* NONE */
+					};
+				};
+
+				regulators {
+
+					ddi_vci: ddi-vci {
+						regulator = <&s_l27_reg>;
+						type = <REGULATOR_TYPE_PWR>;
+						def-voltage = <3000000>;
+					};
+
+					ddi_vdd3: ddi-vdd3 {
+						regulator = <&l23_reg>;
+						type = <REGULATOR_TYPE_PWR>;
+						def-voltage = <1800000>;
+					};
+				};
+			};
+		};
+	};
+};
+
+&dsim_modes {
+
+	dsim-modes {
+
+		1080x2400@120hs {
+			mode-name = "1080x2400@120hs";
+			pmsk = <0x2 0xaa 0x2 0x7627 0xd 0x4 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0>;
+			hs-clk = <0x454>;
+			esc-clk = <0x14>;
+			cmd_underrun_cnt = <0x83b>;
+		};
+
+		1080x2400@60hs {
+			mode-name = "1080x2400@60hs";
+			pmsk = <0x2 0xaa 0x2 0x7627 0xd 0x4 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0>;
+			hs-clk = <0x454>;
+			esc-clk = <0x14>;
+			cmd_underrun_cnt = <0x1f37>;
+		};
+
+		1080x2400@30ns {
+			mode-name = "1080x2400@30ns";
+			pmsk = <0x2 0xaa 0x2 0x7627 0xd 0x4 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0>;
+			hs-clk = <0x454>;
+			esc-clk = <0x14>;
+			cmd_underrun_cnt = <0x4c2f>;
+		};
+	};
+};
+
+/ {
+	fragment@panel_display_mode {
+		target-path = "/";
+
+		__overlay__ {
+
+			a53x_panel_display_modes: a53x_panel_display_modes {
+				native-mode = <&a53x_panel_display_mode_1080x2400_120hs>;
+				exposed-mode = <&a53x_panel_display_mode_1080x2400_120hs &a53x_panel_display_mode_1080x2400_60hs &a53x_panel_display_mode_1080x2400_30ns>;
+
+				a53x_panel_display_mode_1080x2400_120hs: a53x_panel_display_mode_1080x2400_120hs {
+					id = "1080x2400_120HS";
+					width = <0x438>;
+					height = <0x960>;
+
+					/* timing parameters */
+					refresh_rate = <0x78>;			/* logical refresh rate */
+					refresh_mode = <0x1>;
+					panel_refresh_rate = <0x78>;		/* panel internal refresh rate */
+					panel_refresh_mode = <0x1>;
+					panel_te_st = <0x0>;				/* te rising */
+					panel_te_ed = <0x0>;				/* te falling */
+					panel_te_sw_skip_count = <0x0>;	/* s/w te modulation */
+					panel_te_hw_skip_count = <0x0>;	/* h/w te modulation */
+					panel_h_porch = <0x0 0x0 0x0>;
+					panel_v_porch = <0x10 0x0 0x0>;
+
+					/* dsc parameters */
+					dsc_en = <0x1>;			/* 0:Disable, 1:Enable */
+					dsc_cnt = <0x1>;			/* used DSC count */
+					dsc_slice_num = <0x2>;	/* count of dsc slice */
+					dsc_slice_w = <0x21c>;	/* width of dsc slice */
+					dsc_slice_h = <0x28>;	/* height of dsc slice */
+
+					/* dsi parameters */
+					cmd_lp_ref = <0x83b>;
+				};
+
+				a53x_panel_display_mode_1080x2400_60hs: a53x_panel_display_mode_1080x2400_60hs {
+					id = "1080x2400_60HS";
+					width = <0x438>;
+					height = <0x960>;
+
+					/* timing parameters */
+					refresh_rate = <0x3c>;			/* logical refresh rate */
+					refresh_mode = <0x1>;
+					panel_refresh_rate = <0x3c>;		/* panel internal refresh rate */
+					panel_refresh_mode = <0x1>;
+					panel_te_st = <0x0>;				/* te rising */
+					panel_te_ed = <0x0>;				/* te falling */
+					panel_te_sw_skip_count = <0x0>;	/* s/w te modulation */
+					panel_te_hw_skip_count = <0x0>;	/* h/w te modulation */
+					panel_h_porch = <0x0 0x0 0x0>;
+					panel_v_porch = <0x980 0x0 0x0>;
+
+					/* dsc parameters */
+					dsc_en = <0x1>;			/* 0:Disable, 1:Enable */
+					dsc_cnt = <0x1>;			/* used DSC count */
+					dsc_slice_num = <0x2>;	/* count of dsc slice */
+					dsc_slice_w = <0x21c>;	/* width of dsc slice */
+					dsc_slice_h = <0x28>;	/* height of dsc slice */
+
+					/* dsi parameters */
+					cmd_lp_ref = <0x1f37>;
+				};
+
+				a53x_panel_display_mode_1080x2400_30ns: a53x_panel_display_mode_1080x2400_30ns {
+					id = "1080x2400_30NS";
+					width = <0x438>;
+					height = <0x960>;
+					refresh_rate = <0x1e>;
+					refresh_mode = <0x0>;
+					panel_refresh_rate = <0x1e>;
+					panel_refresh_mode = <0x0>;
+					panel_te_st = <0x0>;
+					panel_te_ed = <0x0>;
+					panel_te_sw_skip_count = <0x0>;
+					panel_te_hw_skip_count = <0x0>;
+					panel_h_porch = <0x0 0x0 0x0>;
+					panel_v_porch = <0x10 0x0 0x0>;
+					dsc_en = <0x1>;
+					dsc_cnt = <0x1>;
+					dsc_slice_num = <0x2>;
+					dsc_slice_w = <0x21c>;
+					dsc_slice_h = <0x28>;
+					cmd_lp_ref = <0x4c2f>;
+				};
+			};
+		};
+	};
+};
+
+/ {
+	fragment@sec_debug {
+		target-path = "/";
+
+		__overlay__ {
+
+			sec_debug {
+				compatible = "samsung,sec_debug";
+				status = "okay";
+				memory-region = <&sec_debug_next>;
+				bdev_path = "/dev/block/by-name/debug";
+			};
+		};
+	};
+};
+
+/ {
+	fragment@sec_debug_built {
+		target-path = "/";
+
+		__overlay__ {
+
+			sec_debug_built {
+				compatible = "samsung,sec_debug_built";
+				status = "okay";
+				memory-region = <&sec_debug_next>;
+			};
+		};
+	};
+};
+
+/ {
+	fragment@sec_debug_test {
+		target-path = "/";
+
+		__overlay__ {
+
+			sec_debug_test_device {
+				compatible = "samsung,sec_debug_test";
+				status = "okay";
+			};
+		};
+	};
+};
+
+/ {
+	fragment@sec_debug_reset_reason {
+		target-path = "/";
+
+		__overlay__ {
+
+			sec_debug_reset_reason {
+				compatible = "samsung,sec_debug_reset_reason";
+
+				/*
+				* power_off_src = [OFFSRC2[0],...,[7],]OFFSRC1[0],...,[7]
+				* power_on_src = [ONSRC2[0],...,[7],]ONSRC1[0],...,[7]
+				* rst_stat = RST_STAT[0],...,[31]
+				*/
+				power_off_src = "OI", "RSV1", "RSV2", "RSV3",
+						"RSV4", "RSV5", "RSV6", "RSV7",
+						"SUB_OFF", "TSD", "TIMEOUT", "LDO_SYS_OK",
+						"PWRHOLD", "WTSR_TOUT", "SMPL_TOUT", "UVLOB";
+				power_on_src = "PWRONB", "JIGONB", "ACOKB", "MRST",
+						"ALARM0/1", "INSTACOKB", "SMPL", "WTSR";
+			};
+		};
+	};
+};
+
+&reserved_memory {
+
+	sec_debug_next: sec_debug_next {
+		reg = <0x0 0x91200000 0x00200000>;
+		no-map;
+	};
+};
+
+&hsi2c_5 {
+	status = "okay";
+
+	sm5451_charger: sm5451@63 {
+		compatible = "siliconmitus,sm5451";
+		reg = <0x63>;
+		sm5451,freq_byp = <0x1>;
+	};
+};
+
+&pinctrl_0 {
+
+	if_pmic_irq: if_pmic_irq {
+		samsung,pins = "gpa0-5";
+		samsung,pin-function = <0x0>;
+		samsung,pin-pud = <0x0>;
+		samsung,pin-drv = <0x0>;
+	};
+};
+
+&pinctrl_0 {
+
+	usbpd_irq: usbpd_irq {
+		samsung,pins = "gpa0-6";
+		samsung,pin-function = <0xf>;
+		samsung,pin-pud = <0x0>;
+		samsung,pin-drv = <0x2>;
+	};
+};
+
+&hsi2c_5 {
+	#address-cells = <0x1>;
+	#size-cells = <0x0>;
+	status = "okay";
+	clock-frequency = <0x61a80>;
+	samsung,i2c-max-bus-freq = <0x61a80>;
+
+	sm5714@49 {
+		status = "okay";
+		compatible = "siliconmitus,sm5714mfd";
+		reg = <0x49>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&if_pmic_irq>;
+		sm5714,irq-gpio = <&gpa0 0x5 0x0>;
+		sm5714,wakeup;
+	};
+};
+
+&hsi2c_10 {
+	i2c-gpio,delay-us = <0x5>;
+	#address-cells = <0x1>;
+	#size-cells = <0x0>;
+	status = "okay";
+	clock-frequency = <400000>;
+	samsung,i2c-max-bus-freq = <0x61a80>;
+
+	usbpd-sm5714@33 {
+		status = "okay";
+		compatible = "sm5714-usbpd";
+		reg = <0x33>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&usbpd_irq>;
+		usbpd,usbpd_int = <&gpa0 0x6 0x0>;
+		support_pd_role_swap;
+
+		pdic-manager {
+
+			/* sink */
+			pdic,max_power = <5000>;
+			pdic_op_power = <2500>;
+			pdic_max_voltage = <6000>;
+			pdic_max_current = <2000>;
+			pdic,min_current = <500>;
+			pdic,giveback = <0>;
+			pdic,usb_com_capable = <1>;
+			pdic,no_usb_suspend = <1>;
+
+			/* source */
+			source,max_voltage = <5000>;
+			source,min_voltage = <4000>;
+			source,max_power = <2500>;
+		};
+	};
+};
+
+&hsi2c5_bus {
+	samsung,pin-con-pdn = <3>;
+	samsung,pin-pud-pdn = <0x0>;
+};
+
+&hsi2c10_bus {
+	samsung,pin-pud-pdn = <0x3>;
+};
+
+&pinctrl_0 {
+
+	hall_irq: hall_irq {
+		samsung,pins = "gpa0-1";
+		samsung,pin-function = <0xf>;
+		samsung,pin-pud = <0x3>;
+		samsung,pin-drv = <0x0>;
+	};
+};
+
+&pinctrl_0 {
+
+	certify_hall_irq: certify_hall_irq {
+		samsung,pins = "gpa0-0";
+		samsung,pin-function = <0xf>;
+		samsung,pin-pud = <0x3>;
+		samsung,pin-drv = <0x0>;
+	};
+};
+
+&acpm_mfd_bus1 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	s2mpu14mfd@1f {
+		compatible = "samsung,s2mpu14mfd";
+		acpm-ipc-channel = <2>;
+		s2mpu14,wakeup = "enabled";
+		reg = <0x2f>;
+		wtsr_en = <1>; /* 1 : enable , 0 : disable */
+
+		/* SEL_VGPIO0S~18S (CONTROL_SEL#) */
+		sel_vgpio = <0x0A 0x68 0xB1 0x33 0x03 0x68 0xA1 0x21 0x73 0x33
+			     0x53 0x56 0xC5 0x7C 0x77 0x33 0x33 0x33 0x03>;
+
+		s2mpu14_gpio: s2mpu14-gpio {
+			gpio-controller;
+			#gpio-cells = <2>;
+			samsung,npins = <4>;
+			status = "okay";
+
+			ese_check_default: ese_check_default {
+				pins = "gpio_s6";
+				pmic-gpio,input-enable;
+				pmic-gpio,pull-disable;
+				pmic-gpio,drive-strength = <0x2>;
+				samsung,pin-con-pdn = <0x2>;
+				samsung,pin-pud-pdn = <0x0>;
+			};
+		};
+
+		regulators {
+
+			s_b1_reg: BUCK1 {
+				regulator-name = "vdd_npu";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-always-on;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <1>;                   /* V_PWREN_NPU */
+			};
+
+			s_b2_reg: BUCK2 {
+				regulator-name = "vdd_cpucl0";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-always-on;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <1>;                   /* V_PWREN_CPUCL0 */
+			};
+
+			s_b3_reg: BUCK3 {
+				regulator-name = "vdd_cpucl1";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-always-on;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <1>;                   /* V_PWREN_CPUCL1 */
+			};
+
+			/*
+			s_b4_reg: BUCK4 {
+			regulator-name = "vdd_gnss";
+			regulator-min-microvolt = <400000>;
+			regulator-max-microvolt = <1300000>;
+			regulator-always-on;
+			regulator-ramp-delay = <6000>;
+			regulator-initial-mode = <3>;
+			};
+
+			*/
+			s_b5_reg: BUCK5 {
+				regulator-name = "vdd_mif";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-always-on;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <1>;                   /* V_PWREN_MIF */
+			};
+
+			s_b6_reg: BUCK6 {
+				regulator-name = "vdd_cam";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-always-on;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <1>;                   /* V_PWREN_CAM */
+			};
+
+			s_b7_reg: BUCK7 {
+				regulator-name = "vdd_lldo1s";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1400000>;
+				regulator-always-on;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <3>;
+			};
+
+			s_b8_reg: BUCK8 {
+				regulator-name = "vdd_lldo2s";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1400000>;
+				regulator-always-on;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <3>;
+			};
+
+			s_bb_reg: BUCKB {
+				regulator-name = "vdd_hldo";
+				regulator-min-microvolt = <3000000>;
+				regulator-max-microvolt = <3600000>;
+				regulator-always-on;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <3>;
+			};
+
+			s_l1_reg: LDO1 {
+				regulator-name = "vdd_ldo1s";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			s_l2_reg: LDO2 {
+				regulator-name = "vdd_ldo2s";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			/*
+			s_l3_reg: LDO3 {
+			regulator-name = "${LDO3_name}";
+			regulator-min-microvolt = <${LDO3_Vmin}>;
+			regulator-max-microvolt = <${LDO3_Vmax}>;
+			${LDO3_opt_properties}
+			${LDO3_basic_properties}
+			};
+			*/
+			s_l4_reg: LDO4 {
+				regulator-name = "vdd_ldo4s";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			s_l5_reg: LDO5 {
+				regulator-name = "vdd_ldo5s";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			s_l6_reg: LDO6 {
+				regulator-name = "vdd_ldo6s";
+				regulator-min-microvolt = <725000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			/*
+			s_l7_reg: LDO7 {
+			regulator-name = "${LDO7_name}";
+			regulator-min-microvolt = <${LDO7_Vmin}>;
+			regulator-max-microvolt = <${LDO7_Vmax}>;
+			${LDO7_opt_properties}
+			${LDO7_basic_properties}
+			};
+			*/
+			s_l8_reg: LDO8 {
+				regulator-name = "vdd_ldo8s";
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <3375000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <3>;
+				regulator-always-on;
+			};
+
+			/*
+			s_l9_reg: LDO9 {
+			regulator-name = "${LDO9_name}";
+			regulator-min-microvolt = <${LDO9_Vmin}>;
+			regulator-max-microvolt = <${LDO9_Vmax}>;
+			${LDO9_opt_properties}
+			${LDO9_basic_properties}
+			};
+
+			s_l10_reg: LDO10 {
+			regulator-name = "${LDO10_name}";
+			regulator-min-microvolt = <${LDO10_Vmin}>;
+			regulator-max-microvolt = <${LDO10_Vmax}>;
+			${LDO10_opt_properties}
+			${LDO10_basic_properties}
+			};
+
+			s_l11_reg: LDO11 {
+			regulator-name = "${LDO11_name}";
+			regulator-min-microvolt = <${LDO11_Vmin}>;
+			regulator-max-microvolt = <${LDO11_Vmax}>;
+			${LDO11_opt_properties}
+			${LDO11_basic_properties}
+			};
+			*/
+			s_l12_reg: LDO12 {
+				regulator-name = "vqmmc";
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <2950000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <3>;
+			};
+
+			/*
+			s_l13_reg: LDO13 {
+			regulator-name = "${LDO13_name}";
+			regulator-min-microvolt = <${LDO13_Vmin}>;
+			regulator-max-microvolt = <${LDO13_Vmax}>;
+			${LDO13_opt_properties}
+			${LDO13_basic_properties}
+			};
+
+			s_l14_reg: LDO14 {
+			regulator-name = "${LDO14_name}";
+			regulator-min-microvolt = <${LDO14_Vmin}>;
+			regulator-max-microvolt = <${LDO14_Vmax}>;
+			${LDO14_opt_properties}
+			${LDO14_basic_properties}
+			};
+
+			s_l15_reg: LDO15 {
+			regulator-name = "${LDO15_name}";
+			regulator-min-microvolt = <${LDO15_Vmin}>;
+			regulator-max-microvolt = <${LDO15_Vmax}>;
+			${LDO15_opt_properties}
+			${LDO15_basic_properties}
+			};
+			*/
+			s_l16_reg: LDO16 {
+				regulator-name = "vdd_ldo16s";
+				regulator-min-microvolt = <3000000>;
+				regulator-max-microvolt = <3000000>;
+				regulator-ramp-delay = <0x2ee0>;
+				regulator-initial-mode = <0x3>;
+				regulator-boot-on;
+			};
+
+			s_l17_reg: LDO17 {
+				regulator-name = "vdd_ldo17s";
+				regulator-min-microvolt = <725000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <0x3>;
+			};
+
+			s_l18_reg: LDO18 {
+				regulator-name = "vdd_ldo18s";
+				regulator-min-microvolt = <725000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <0x3>;
+			};
+
+			/*
+			s_l19_reg: LDO19 {
+			regulator-name = "${LDO19_name}";
+			regulator-min-microvolt = <${LDO19_Vmin}>;
+			regulator-max-microvolt = <${LDO19_Vmax}>;
+			${LDO19_opt_properties}
+			${LDO19_basic_properties}
+			};
+
+			s_l20_reg: LDO20 {
+			regulator-name = "${LDO20_name}";
+			regulator-min-microvolt = <${LDO20_Vmin}>;
+			regulator-max-microvolt = <${LDO20_Vmax}>;
+			${LDO20_opt_properties}
+			${LDO20_basic_properties}
+			};
+			*/
+			s_l21_reg: LDO21 {
+				regulator-name = "VDD_MOTOR_3P3";
+				regulator-min-microvolt = <0x325aa0>;
+				regulator-max-microvolt = <0x325aa0>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <0x3>;
+			};
+
+			s_l22_reg: LDO22 {
+				regulator-name = "vdd_ldo22s";
+				regulator-min-microvolt = <0xb1008>;
+				regulator-max-microvolt = <0x13d620>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <0x3>;
+			};
+
+			s_l23_reg: LDO23 {
+				regulator-name = "vdd_ldo23s";
+				regulator-min-microvolt = <0x10c8e0>;
+				regulator-max-microvolt = <0x124f80>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <0x3>;
+			};
+
+			s_l24_reg: LDO24 {
+				regulator-name = "vdd_ldo24s";
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <3375000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <3>;
+			};
+
+			s_l25_reg: LDO25 {
+				regulator-name = "vmmc";
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <2950000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <3>;
+			};
+
+			s_l26_reg: LDO26 {
+				regulator-name = "VDD_GRIP_3P3";
+				regulator-min-microvolt = <3300000>;
+				regulator-max-microvolt = <3300000>;
+				regulator-ramp-delay = <0x2ee0>;
+				regulator-initial-mode = <0x3>;
+			};
+
+			s_l27_reg: LDO27 {
+				regulator-name = "vdd_ldo27s";
+				regulator-min-microvolt = <3000000>;
+				regulator-max-microvolt = <0x2dc6c0>;
+				regulator-initial-mode = <3>;
+				regulator-boot-on;
+			};
+		};
+	};
+};
+
+&hsi2c_13 {
+	gpios = <&gpp3 0x3 0x0 &gpp3 0x2 0x0>;
+	pinctrl-0 = <&grip_i2c_sda
+					 &grip_i2c_scl
+	#if 0
+					 &grip_ldo_en
+	#endif
+					 >;
+	#address-cells = <0x1>;
+	#size-cells = <0x0>;
+	status = "okay";
+	clock-frequency = <0x61a80>;
+	pinctrl-names = "default";
+
+	sx938x: sx938x-i2c@28 {
+		compatible = "sx938x";
+		reg = <0x28>;
+		status = "okay";
+		pinctrl-names = "default";
+		pinctrl-0 = <&grip_int>;
+		interrupt-parent = <&gpa1>;
+		interrupts = <0x3 0x0 0x0>;
+		sx938x,dvdd_vreg_name = "VDD_GRIP_3P3";
+		sx938x,nirq-gpio = <&gpa1 0x3 0x0>;
+		Semtech,reg-num = <0x18>;
+		sx938x,irq_enable_reg = <0xe>;
+		sx938x,irqcfg_reg = <0x0>;
+		sx938x,gnrl_ctrl0_reg = <0x3>;
+		sx938x,gnrl_ctrl1_reg = <0x0>;
+		sx938x,gnrl_ctrl2_reg = <0x19>;
+		sx938x,afe_ctrl1_reg = <0x1>;
+		sx938x,afe_param0_phr_reg = <0xc>;
+		sx938x,afe_param1_phr_reg = <0x46>;
+		sx938x,afe_param0_phm_reg = <0xf>;
+		sx938x,afe_param1_phm_reg = <0x26>;
+		sx938x,proxctrl0_phr_reg = <0x9>;
+		sx938x,proxctrl0_phm_reg = <0xa>;
+		sx938x,proxctrl1_reg = <0x20>;
+		sx938x,proxctrl2_reg = <0x60>;
+		sx938x,proxctrl3_reg = <0xd>;
+		sx938x,proxctrl4_reg = <0x15>;
+		sx938x,proxctrl5_reg = <0x12>;
+		sx938x,refcorr0_reg = <0x0>;
+		sx938x,refcorr1_reg = <0x0>;
+		sx938x,usefilter0_reg = <0x0>;
+		sx938x,usefilter1_reg = <0x0>;
+		sx938x,usefilter2_reg = <0x0>;
+		sx938x,usefilter3_reg = <0x0>;
+		sx938x,usefilter4_reg = <0x0>;
+	};
+};
+
+&pinctrl_6 {
+
+	grip_i2c_sda: grip-i2c-sda {
+		samsung,pins = "gpp3-3";
+		samsung,pin-function = <0x3>;
+		samsung,pin-pud = <3>;
+		samsung,pin-drv = <0x0>;
+		samsung,pin-pud-pdn = <0x0>;
+	};
+
+	/* /home/dpi/qb5_8814/workspace/P4_1716/kernel/kmodule/sensors/isg6320/dts/isg6320_hwparam.a26xs.dtsi */
+	grip_i2c_scl: grip-i2c-scl {
+		samsung,pins = "gpp3-2";
+		samsung,pin-function = <0x3>;
+		samsung,pin-pud = <3>;
+		samsung,pin-drv = <0x0>;
+		samsung,pin-pud-pdn = <0x0>;
+	};
+};
+
+&pinctrl_0 {
+
+	grip_int: grip-int {
+		samsung,pins = "gpa1-3";
+		samsung,pin-function = <0xf>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0x0>;
+	};
+};
+
+&pinctrl_0 {
+
+	pm_wrstbi: pm-wrstbi {
+		samsung,pins = "gpc1-0";
+		samsung,pin-con-pdn = <3>;
+		samsung,pin-pud-pdn = <0>;
+	};
+};
+
+&pinctrl_6 {
+
+	smpl_warn: smpl-warn {
+		samsung,pins = "gpg0-0";
+		samsung,pin-function = <15>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0>;
+		samsung,pin-con-pdn = <2>;
+		samsung,pin-pud-pdn = <0>;
+	};
+};
+
+&acpm_mfd_bus0 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	s2mpu13mfd@1f {
+		compatible = "samsung,s2mpu13mfd";
+		acpm-ipc-channel = <2>;
+		s2mpu13,wakeup = "enabled";
+		reg = <0x1f>;
+		interrupts = <GIC_SPI INTREQ__COMB_NONSECURE_SYSREG_VGPIO2AP IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-parent = <&gic>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&pm_wrstbi &smpl_warn>;
+		gpios = <&gpg0 0 0>;
+
+		/* RTC: wtsr/smpl */
+		wtsr_en = "enabled"; /* enable */
+		smpl_en = "enabled"; /* enable */
+		wtsr_timer_val = <3>;	/* 1000ms */
+		smpl_timer_val = <0>;	/* 100ms */
+		sub_smpl_en = "enabled"; /* enable */
+		check_jigon = <0>; /* do not check jigon */
+
+		/* RTC: If it's first boot, reset rtc to 1/1/2021 12:00:00(Wed) */
+		init_time,sec = <0>;
+		init_time,min = <0>;
+		init_time,hour = <12>;
+		init_time,mday = <1>;
+		init_time,mon = <0>;
+		init_time,year = <121>;
+		init_time,wday = <5>;
+
+		/* SMPL_WARN */
+		smpl_warn_en = <1>; /* 1 : enable , 0 : disable */
+
+		/* SEL_VGPIO0M~18M (CONTROL_SEL#) */
+		sel_vgpio = <0x24 0x32 0x11 0x39 0x33 0x33 0x22 0x33 0x24 0xB1
+			     0xC1 0xB1 0x77 0x5B 0x5E 0xCC 0x73 0x33 0xF3>;
+
+		s2mpu13_gpadc: s2mpu13-gpadc {
+			#io-channel-cells = <1>;
+			io-channel-ranges;
+			acpm-ipc-channel = <10>;
+		};
+
+		s2mpu13_gpio: s2mpu13-gpio {
+			gpio-controller;
+			#gpio-cells = <2>;
+			samsung,npins = <5>;
+			status = "okay";
+		};
+
+		s2mpu13-keys {
+
+			button@1 {
+				label = "pmic-keys: KEY_POWER";
+				linux,code = <116>;
+				wakeup = <1>;
+			};
+		};
+
+		regulators {
+
+			b1_reg: BUCK1 {
+				regulator-name = "vdd_g3d";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-always-on;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <1>;                   /* V_PWREN_G3D */
+			};
+
+			/*
+			b2_reg: BUCK2 {
+			regulator-name = "vdd_cpu_cp";
+			regulator-min-microvolt = <400000>;
+			regulator-max-microvolt = <1300000>;
+			regulator-always-on;
+			regulator-ramp-delay = <6000>;
+			regulator-initial-mode = <3>;
+			};
+
+			b3_reg: BUCK3 {
+			regulator-name = "vdd_cp";
+			regulator-min-microvolt = <400000>;
+			regulator-max-microvolt = <1300000>;
+			regulator-always-on;
+			regulator-ramp-delay = <6000>;
+			regulator-initial-mode = <3>;
+			};
+			*/
+			b4_reg: BUCK4 {
+				regulator-name = "vdd_mem_vdd2";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-always-on;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <3>;                   /* V_PWREN_MIF */
+			};
+
+			b5_reg: BUCK5 {
+				regulator-name = "vdd2_int";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-always-on;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <1>;                   /* V_PWREN_MIF */
+			};
+
+			b6_reg: BUCK6 {
+				regulator-name = "vddq_mem_vddq";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-always-on;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <1>;                   /* V_PWREN_MIF */
+			};
+
+			/*
+			b7_reg: BUCK7 {
+			regulator-name = "vdd_wlbt";
+			regulator-min-microvolt = <400000>;
+			regulator-max-microvolt = <1300000>;
+			regulator-always-on;
+			regulator-ramp-delay = <6000>;
+			regulator-initial-mode = <3>;
+			};
+			*/
+			b8_reg: BUCK8 {
+				regulator-name = "vdd_lldo1";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1400000>;
+				regulator-always-on;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <3>;
+			};
+
+			b9_reg: BUCK9 {
+				regulator-name = "vdd_lldo2";
+				regulator-min-microvolt = <900000>;
+				regulator-max-microvolt = <1400000>;
+				regulator-always-on;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <3>;
+			};
+
+			b10_reg: BUCK10 {
+				regulator-name = "vdd_mldo";
+				regulator-min-microvolt = <1750000>;
+				regulator-max-microvolt = <2150000>;
+				regulator-always-on;
+				regulator-ramp-delay = <6000>;
+				regulator-initial-mode = <3>;
+			};
+
+			l1_reg: LDO1 {
+				regulator-name = "vdd_ldo1";
+				regulator-min-microvolt = <725000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <3>;
+				regulator-always-on;
+			};
+
+			l2_reg: LDO2 {
+				regulator-name = "vdd_ldo2";
+				regulator-min-microvolt = <1600000>;
+				regulator-max-microvolt = <1950000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <3>;
+				regulator-always-on;
+			};
+
+			/*
+			l3_reg: LDO3 {
+			regulator-name = "${LDO3_name}";
+			regulator-min-microvolt = <${LDO3_Vmin}>;
+			regulator-max-microvolt = <${LDO3_Vmax}>;
+			${LDO3_opt_properties}
+			${LDO3_basic_properties}
+			};
+
+			l4_reg: LDO4 {
+			regulator-name = "${LDO4_name}";
+			regulator-min-microvolt = <${LDO4_Vmin}>;
+			regulator-max-microvolt = <${LDO4_Vmax}>;
+			${LDO4_opt_properties}
+			${LDO4_basic_properties}
+			};
+
+			l5_reg: LDO5 {
+			regulator-name = "${LDO5_name}";
+			regulator-min-microvolt = <${LDO5_Vmin}>;
+			regulator-max-microvolt = <${LDO5_Vmax}>;
+			${LDO5_opt_properties}
+			${LDO5_basic_properties}
+			};
+
+			l6_reg: LDO6 {
+			regulator-name = "${LDO6_name}";
+			regulator-min-microvolt = <${LDO6_Vmin}>;
+			regulator-max-microvolt = <${LDO6_Vmax}>;
+			${LDO6_opt_properties}
+			${LDO6_basic_properties}
+			};
+			*/
+			l7_reg: LDO7 {
+				regulator-name = "vdd_ldo7";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			/*
+			l8_reg: LDO8 {
+			regulator-name = "${LDO8_name}";
+			regulator-min-microvolt = <${LDO8_Vmin}>;
+			regulator-max-microvolt = <${LDO8_Vmax}>;
+			${LDO8_opt_properties}
+			${LDO8_basic_properties}
+			};
+			*/
+			l9_reg: LDO9 {
+				regulator-name = "vdd_ldo9";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			l10_reg: LDO10 {
+				regulator-name = "vdd_ldo10";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			l11_reg: LDO11 {
+				regulator-name = "vdd_ldo11";
+				regulator-min-microvolt = <725000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			l12_reg: LDO12 {
+				regulator-name = "vdd_ldo12";
+				regulator-min-microvolt = <725000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <0x3>;
+			};
+
+			l13_reg: LDO13 {
+				regulator-name = "vdd_ldo13";
+				regulator-min-microvolt = <1600000>;
+				regulator-max-microvolt = <1950000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <1>;
+				regulator-always-on;
+			};
+
+			l14_reg: LDO14 {
+				regulator-name = "vdd_ldo14";
+				regulator-min-microvolt = <0x1b7740>;
+				regulator-max-microvolt = <0x1b7740>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <1>;
+			};
+
+			/*
+			l15_reg: LDO15 {
+			regulator-name = "${LDO15_name}";
+			regulator-min-microvolt = <${LDO15_Vmin}>;
+			regulator-max-microvolt = <${LDO15_Vmax}>;
+			${LDO15_opt_properties}
+			${LDO15_basic_properties}
+			};
+
+			l16_reg: LDO16 {
+			regulator-name = "${LDO16_name}";
+			regulator-min-microvolt = <${LDO16_Vmin}>;
+			regulator-max-microvolt = <${LDO16_Vmax}>;
+			${LDO16_opt_properties}
+			${LDO16_basic_properties}
+			};
+			*/
+			l17_reg: LDO17 {
+				regulator-name = "vdd_ldo17";
+				regulator-min-microvolt = <0xcf850>;
+				regulator-max-microvolt = <0xcf850>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <1>;
+			};
+
+			/*
+			l18_reg: LDO18 {
+			regulator-name = "${LDO18_name}";
+			regulator-min-microvolt = <${LDO18_Vmin}>;
+			regulator-max-microvolt = <${LDO18_Vmax}>;
+			${LDO18_opt_properties}
+			${LDO18_basic_properties}
+			};
+
+			l19_reg: LDO19 {
+			regulator-name = "${LDO19_name}";
+			regulator-min-microvolt = <${LDO19_Vmin}>;
+			regulator-max-microvolt = <${LDO19_Vmax}>;
+			${LDO19_opt_properties}
+			${LDO19_basic_properties}
+			};
+
+			l20_reg: LDO20 {
+			regulator-name = "${LDO20_name}";
+			regulator-min-microvolt = <${LDO20_Vmin}>;
+			regulator-max-microvolt = <${LDO20_Vmax}>;
+			${LDO20_opt_properties}
+			${LDO20_basic_properties}
+			};
+			*/
+			l21_reg: LDO21 {
+				regulator-name = "vdd_ldo21";
+				regulator-min-microvolt = <400000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <0x3>;
+			};
+
+			l22_reg: LDO22 {
+				regulator-name = "vdd_ldo22";
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <3>;
+			};
+
+			l23_reg: LDO23 {
+				regulator-name = "vdd_ldo23";
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+				regulator-initial-mode = <3>;
+				regulator-boot-on;
+			};
+
+			l25_reg: LDO25 {
+				regulator-name = "nfc_pvdd";
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <3>;
+			};
+
+			l26_reg: LDO26 {
+				regulator-name = "VDD_SENSOR_1P8";
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <3>;
+			};
+
+			l27_reg: LDO27 {
+				regulator-name = "vdd_ldo27";
+				regulator-min-microvolt = <1600000>;
+				regulator-max-microvolt = <1950000>;
+				regulator-ramp-delay = <12000>;
+				regulator-initial-mode = <3>;
+			};
+		};
+	};
+};
+
+&pinctrl_0 {
+
+	gw9558x_rst: gw9558x-rst {
+		samsung,pins = "gpc3-0";
+		samsung,pin-function = <0x1>;
+		samsung,pin-pud = <0x1>;
+		samsung,pin-drv = <0x0>;
+		samsung,pin-con-pdn = <0x3>;
+		samsung,pin-pud-pdn = <0x1>;
+	};
+};
+
+&pinctrl_6 {
+
+	gw9558x_ldo: gw9558x-ldo {
+		samsung,pins = "gpp3-4";
+		samsung,pin-function = <0x1>;
+		samsung,pin-pud = <0x1>;
+		samsung,pin-drv = <0x0>;
+		samsung,pin-con-pdn = <0x3>;
+		samsung,pin-pud-pdn = <0x1>;
+	};
+};
+
+&pinctrl_6 {
+
+	spi_fp_bus_inactive: spi-fp-bus-inactive {
+		samsung,pins = "gpp0-7", "gpp0-4", "gpp0-5";
+		samsung,pin-function = <1>;
+		samsung,pin-pud = <0>;
+		samsung,pin-drv = <0x1>;
+		samsung,pin-val = <0>;
+	};
+
+	spi_fp_miso_inactive: spi-fp-miso-inactive {
+		samsung,pins = "gpp0-6";
+		samsung,pin-function = <0>;
+		samsung,pin-pud = <1>;
+		samsung,pin-drv = <0x1>;
+	};
+
+	spi_fp_clk: spi-fp-clk {
+		samsung,pins = "gpp0-4";
+		samsung,pin-function = <2>;
+		samsung,pin-pud = <1>;
+		samsung,pin-drv = <0x1>;
+	};
+
+	spi_fp_cs: spi-fp-cs {
+		samsung,pins = "gpp0-7";
+		samsung,pin-function = <2>;
+		samsung,pin-pud = <3>;
+		samsung,pin-drv = <0x1>;
+	};
+
+	spi_fp_miso: spi-fp-miso {
+		samsung,pins = "gpp0-6";
+		samsung,pin-function = <2>;
+		samsung,pin-pud = <1>;
+		samsung,pin-drv = <0x1>;
+	};
+
+	spi_fp_mosi: spi-fp-mosi {
+		samsung,pins = "gpp0-5";
+		samsung,pin-function = <2>;
+		samsung,pin-pud = <1>;
+		samsung,pin-drv = <0x1>;
+	};
+};
+
+&pinctrl_4 {
+
+	ldo_gpio0: ldo_gpio0 {
+		samsung,pins = "gpf1-0";
+		samsung,pin-function = <0x1>;
+		samsung,pin-pud = <0x0>;
+	};
+};
+
+/ {
+	fragment@model {
+		target-path = "/";
+
+		__overlay__ {
+			#address-cells = <2>;
+			#size-cells = <1>;
+			model = "Samsung A53X EUR OPEN REV01 based on S5E8825";
+
+			shub {
+				pinctrl-names = "default";
+				sensor-vdd-regulator = "VDD_SENSOR_1P8";
+				compatible = "shub";
+				acc-motor-coef = <0x0>;
+				acc-lsm6dsotr-position = <0x2>;
+				mag-ak09918c-position = <0x7>;
+				mag-ak09918c-array = [aa 5a bd 0d 87 01 01 82 cf 36 ef cc 34 1c ff e8 fe 69 b5 5c c1 03 75 84 0c 4d a9];
+				light-position = <0x19 0x50 0x3 0x7 0x2 0x0>;
+				pressure-sw-offset = <0xffffffbe>;
+			};
+
+			sec_reloc_gpio: samsung,reloc_gpio {
+				compatible = "samsung,reloc_gpio";
+				status = "okay";
+				sec,gpio-label = "reloc_gpio";
+				sec,reloc-base = <0x0>;
+			};
+
+		};
+	};
+};
+
+&pinctrl_0 {
+
+	stm_attn_irq: stm_attn_irq {
+		samsung,pins = "gpa0-3";
+		samsung,pin-function = <0xf>;
+		samsung,pin-pud = <0x0>;
+	};
+
+	stm_attn_input: stm_attn_input {
+		samsung,pins = "gpa0-3";
+		samsung,pin-function = <0x0>;
+		samsung,pin-pud = <0x1>;
+	};
+};
+
+&hsi2c_6 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "ok";
+	samsung,reset-before-trans;
+
+	tsp_stm: touchscreen@49 {
+		status = "disabled";
+		compatible = "stm,stm_ts";
+		reg = <0x49>;
+		pinctrl-names = "on_state", "off_state";
+		pinctrl-0 = <&stm_attn_irq>;
+		pinctrl-1 = <&stm_attn_input>;
+		tsp_io_ldo-supply = <&fixed_regulator0>;
+		tsp_avdd_ldo-supply = <&s_l16_reg>;
+		sec,irq_gpio = <&gpa0 0x3 0x0>;
+		sec,project_name = "a53x", "";
+		sec,bringup = <0x1>;
+		sec,ss_touch_num = <0x1>;
+		sec,tclm_level = <0x1>;
+		sec,area-size = <0x85 0x10a 0x155>;
+		sec,max_coords = <0x1000 0x1000>;
+		enable_settings_aot;
+		support_dex_mode;
+		support_fod;
+		support_fod_lp_mode;
+		support_mis_calibration_test;
+		support_ear_detect_mode;
+		support_open_short_test;
+		sec,regulator_boot_on;
+	};
+};
+
+&pinctrl_6 {
+
+	ese_spi_bus_suspend: ese_spi_bus_suspend {
+		samsung,pins = "gpp0-0", "gpp0-1", "gpp0-2";
+		samsung,pin-function = <0x0>;
+		samsung,pin-pud = <0x1>;
+		samsung,pin-drv = <0x0>;
+		samsung,pin-con-pdn = <0x2>;
+		samsung,pin-pud-pdn = <0x1>;
+	};
+
+	ese_spi_cs_suspend: ese_spi_cs_suspend {
+		samsung,pins = "gpp0-3";
+		samsung,pin-function = <0x1>;
+		samsung,pin-pud = <0x0>;
+		samsung,pin-drv = <0x0>;
+		samsung,pin-val = <0x1>;
+		samsung,pin-con-pdn = <0x1>;
+		samsung,pin-pud-pdn = <0x0>;
+	};
+
+	ese_spi_bus: ese_spi_bus {
+		samsung,pins = "gpp0-0", "gpp0-1", "gpp0-2";
+		samsung,pin-function = <0x2>;
+		samsung,pin-pud = <0x0>;
+		samsung,pin-drv = <0x0>;
+	};
+
+	ese_spi_cs: ese_spi_cs {
+		samsung,pins = "gpp0-3";
+		samsung,pin-function = <0x1>;
+		samsung,pin-pud = <0x0>;
+		samsung,pin-drv = <0x0>;
+	};
+};
+
+&spi_0 {
+	status = "ok";
+	pinctrl-names = "ese_active", "ese_suspend";
+	pinctrl-0 = <&ese_spi_bus &ese_spi_cs>;
+	pinctrl-1 = <&ese_spi_bus_suspend &ese_spi_cs_suspend>;
+
+	ese_spi@0 {
+		compatible = "ese_p3";
+		reg = <0x0>;
+		spi-max-frequency = <0x6acfc0>;
+		check_ese = <&s2mpu14_gpio 0x6 0x0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ese_check_default>;
+		gpio-controller;
+		#gpio-cells = <0x2>;
+		ese_p3,cs-gpio = <&gpp0 0x3 0x0>;
+
+		controller-data {
+			samsung,spi-feedback-delay = <0>;
+			samsung,spi-chip-select-mode = <0>;
+		};
+	};
+};
+
+/ {
+	fragment@ese_platform {
+		target-path = "/";
+
+		__overlay__ {
+
+			ese_platform {
+				compatible = "p3_platform";
+			};
+		};
+	};
+};
+
+&pinctrl_6 {
+
+	nfc_i2c_bus: nfc_i2c_bus {
+		samsung,pins = "gpp1-0", "gpp1-1";
+		samsung,pin-function = <0x2>;
+		samsung,pin-pud = <0x0>;
+		samsung,pin-drv = <0x0>;
+		samsung,pin-con-pdn = <0x2>;
+		samsung,pin-pud-pdn = <0x0>;
+	};
+};
+
+&pinctrl_0 {
+
+	xclkout: xclkout {
+		samsung,pins = "gpq0-3";
+		samsung,pin-function = <0x2>;
+		samsung,pin-pud = <0x0>;
+	};
+
+	xclkout_nc: xclkout_nc {
+		samsung,pins = "gpq0-3";
+		samsung,pin-function = <0x0>;
+		samsung,pin-pud = <0x1>;
+	};
+};
+
+&pinctrl_0 {
+
+	nfc_firm: nfc_firm {
+		samsung,pins ="gpc5-0";
+		samsung,pin-function = <1>;
+		samsung,pin-pud = <0x0>;
+		samsung,pin-val = <0x0>;
+		samsung,pin-con-pdn =<3>;
+		samsung,pin-pud-pdn = <0x0>;
+	};
+
+	nfc_firm_nc: nfc_firm_nc {
+		samsung,pins = "gpc5-0";
+		samsung,pin-function = <0x0>;
+		samsung,pin-pud = <0x1>;
+	};
+};
+
+&pinctrl_0 {
+
+	nfc_en: nfc_en {
+		samsung,pins = "gpc4-0";
+		samsung,pin-function = <0x1>;
+		samsung,pin-pud = <0x0>;
+		samsung,pin-val = <0x1>;
+		samsung,pin-con-pdn = <0x3>;
+		samsung,pin-pud-pdn = <0x0>;
+	};
+
+	nfc_en_nc: nfc_en_nc {
+		samsung,pins = "gpc4-0";
+		samsung,pin-function = <0x0>;
+		samsung,pin-pud = <0x1>;
+	};
+};
+
+&pinctrl_0 {
+
+	nfc_clk_req: nfc_clk_req {
+		samsung,pins = "gpa1-1";
+		samsung,pin-function = <2>;
+		samsung,pin-pud = <0x1>;
+	};
+
+	nfc_clk_req_nc: nfc_clk_req_nc {
+		samsung,pins = "gpa1-1";
+		samsung,pin-function = <0x0>;
+		samsung,pin-pud = <1>;
+	};
+};
+
+&hsi2c_4 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+	clock-frequency = <400000>;
+	samsung,i2c-max-bus-freq = <0x61a80>; /* for Normal HW I2C */
+	samsung,reset-before-trans;
+	pinctrl-names = "default";
+	pinctrl-0 = <&nfc_i2c_bus>;
+
+	sec_nfc: sec-nfc@27 {
+		compatible = "sec-nfc";
+		reg = <0x27>;
+		interrupts = <0x2 0x0 0x0>;
+		interrupt-parent = <&gpa1>;
+		sec-nfc,ven-gpio = <&gpc4 0 0>;
+		sec-nfc,firm-gpio = <&gpc5 0 0>;
+		sec-nfc,irq-gpio = <&gpa1 2 0>;
+		sec-nfc,clk_req-gpio = <&gpa1 0x1 0xf>;
+		sec-nfc,coldreset-gpio = <&gpp3 0x5 0x0>;
+		nfc_pvdd-supply = <&l25_reg>;
+		sec-nfc,ldo_control;
+		clocks = <&clock OSC_NFC>;
+		clock-names = "oscclk_nfc";
+		sec-nfc,nfc_ap_clk;
+		pinctrl-names = "default", "nfc_nc";
+		pinctrl-0 = <&nfc_en &nfc_firm &xclkout &nfc_clk_req>;
+		pinctrl-1 = <&nfc_en_nc &nfc_firm_nc &xclkout_nc &nfc_clk_req_nc>;
+	};
+};
+
+&pinctrl_0 {
+
+	disp_rst_default: disp-rst-default {
+		samsung,pins = "gpc7-0";
+		samsung,pin-function = <1>;	// OUT
+		samsung,pin-pud = <0>;		// NP
+		samsung,pin-con-pdn = <3>;	// PREV in sleep
+		samsung,pin-pud-pdn = <0>;	// NP in sleep
+	};
+};
+
+&pinctrl_6 {
+
+	disp_det_default: disp_det_default {
+		samsung,pins = "gpp2-6";
+		samsung,pin-function = <0x0>;			// INT
+		samsung,pin-pud = <1>;					// NP
+	};
+};
+
+&pinctrl_0 {
+
+	conn_det_default: conn_det_default {
+		samsung,pins = "gpa0-2";
+		samsung,pin-function = <0x0>;
+		samsung,pin-pud = <0>;				// NP
+	};
+};
+
+&pinctrl_6 {
+
+	disp_te_default: disp_te_default {
+		samsung,pins = "gpg0-1";
+		samsung,pin-funciton = <0xf>;			// INT
+		samsung,pin-pud = <1>;					// PD
+		samsung,pin-con-pdn = <3>;				// PREV in sleep
+		samsung,pin-pud-pdn = <0>;				// NP in sleep
+	};
+};
+
+&pinctrl_0 {
+
+	pcd_default: pcd_default {
+		samsung,pins = "gpa0-4";
+		samsung,pin-function = <0x0>;
+		samsung,pin-pud = <1>;
+	};
+};
+
+&pinctrl_0 {
+
+	berlin_attn_irq: berlin_attn_irq {
+		samsung,pins = "gpa0-3";
+		samsung,pin-function = <0xf>;
+		samsung,pin-pud = <0x0>;
+	};
+
+	berlin_attn_irq_suspend: berlin_attn_irq_suspend {
+		samsung,pins = "gpa0-3";
+		samsung,pin-function = <0x0>;
+		samsung,pin-pud = <0x0>;
+	};
+};
+
+&hsi2c_6 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+
+	tsp_goodix: touchscreen@5d {
+		status = "okay";
+		compatible = "goodix,berlin";
+		reg = <0x5d>;
+		pinctrl-names = "on_state", "off_state";
+		pinctrl-0 = <&berlin_attn_irq>;
+		pinctrl-1 = <&berlin_attn_irq_suspend>;
+		tsp_avdd_ldo-supply = <&s_l16_reg>;
+		sec,irq_gpio = <&gpa0 0x3 0x0>;
+		sec,irq_flag = <0x2002>;
+		support_dex_mode;
+		sec,enable_sysinput_enabled;
+		support_open_short_test;
+		not_support_io_ldo;
+		support_ear_detect_mode;
+		support_fod;
+		support_fod_lp_mode;
+		enable_settings_aot;
+		sec,refresh_rate_enable;
+		sec,enable_esd_check;
+		sec,max_coords = <0x438 0x960>;
+		sec,firmware_name = "gt9895_a53x.bin";
+		sync-reportrate-120;
+		sec,ic_type = <0x2>;
+		sec,max_drv_num = <0x11>;
+		sec,max_sen_num = <0x23>;
+		sec,drv_map = <0x23 0x24 0x25 0x26 0x27 0x28 0x29 0x2a 0x2b 0x2c 0x2d 0x2e 0x2f 0x30 0x31 0x32 0x33>;
+		sec,sen_map = <0x0 0x1 0x2 0x3 0x4 0x5 0x6 0x7 0x8 0x9 0xa 0xb 0xc 0xd 0xe 0xf 0x10 0x11 0x12 0x13 0x14 0x15 0x16 0x17 0x18 0x19 0x1a 0x1b 0x1c 0x1d 0x1e 0x1f 0x20 0x21 0x22>;
+		sec,short_test_time_reg = <0x1479e>;
+		sec,short_test_status_reg = <0x13400>;
+		sec,short_test_result_reg = <0x13408>;
+		sec,drv_drv_reg = <0x13446>;
+		sec,sen_sen_reg = <0x136ee>;
+		sec,drv_sen_reg = <0x14152>;
+		sec,diff_code_reg = <0x14734>;
+		sec,production_test_addr = <0x15d4c>;
+		sec,switch_freq_cmd = <0xb1>;
+		sec,switch_cfg_cmd = <0x64>;
+		sec,snr_cmd = <0x65>;
+		sec,sensitive_cmd = <0x66>;
+		sec,isp_ram_reg = <0x23800>;
+		sec,flash_cmd_reg = <0x12400>;
+		sec,isp_buffer_reg = <0x12410>;
+		sec,config_data_reg = <0x3e000>;
+		sec,misctl_reg = <0xd804>;
+		sec,watch_dog_reg = <0xd040>;
+		sec,config_id_reg = <0x10076>;
+		sec,enable_misctl_val = <0x20700000>;
+	};
+};
+
+&contexthub_0 {
+	multi-os = "disabled";
+};
+
+/* revision devicetree for general */
+#include "s5e8825.a53x_eur_open.02.dtsi"
+
+/ {
+	compatible = "SAMSUNG,A53X_EUR_OPEN","SAMSUNG,EXYNOS8825";
+	dtbo-hw_rev = <2>;
+	dtbo-hw_rev_end = <4>;
+};

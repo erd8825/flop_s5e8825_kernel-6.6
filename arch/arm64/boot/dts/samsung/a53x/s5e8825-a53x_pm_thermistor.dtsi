@@ -1,0 +1,59 @@
+/*
+ * SAMSUNG S5E8825 Power Management device tree source
+ *
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *		http://www.samsung.com
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ */
+
+/ {
+	fragment@model {
+		target-path = "/";
+		__overlay__ {
+			sec_thermistor_1: sec_thermistor@1 {
+				compatible = "samsung,sec-thermistor";
+				status = "okay";
+				thermistor_name = "sec-ap-thermistor";
+				id = <0x0>;
+				adc_array = <0x109 0x13b 0x174 0x1b5 0x207 0x264 0x2d1 0x34e 0x3dc 0x47e 0x534 0x5e8 0x6cd 0x7b2 0x89b 0x982 0xa6b 0xb3a 0xbfb 0xca6 0xd39 0xdb0 0xe1a>;
+				temp_array = <900 850 800 750 700 650 600 550 500 450
+					400 350 300 250 200 150 100 50 0 (-50)
+					(-100) (-150) (-200)>;
+				io-channels = <&s2mpu13_gpadc 0x1>;
+				io-channel-names = "adc-ap-temp";
+				io-channel-ranges;
+			};
+
+			sec_thermistor_5: sec_thermistor@5 {
+				compatible = "samsung,sec-thermistor";
+				status = "okay";
+				thermistor_name = "sec-lte-thermistor";
+				id = <0x1>;
+				adc_array = <0x16d 0x1db 0x25a 0x2f6 0x3ac 0x477 0x552 0x640 0x732 0x822 0x90d 0x9ee 0xab1 0xb69 0xc0d 0xc9d 0xd1a 0xd88 0xde2 0xe36 0xe77 0xeb0 0xee2>;
+				temp_array = <(-200) (-150) (-100) (-50) 0 50 100 150 200 250
+					300 350 400 450 500 550 600 650 700 750
+					800 850 900>;
+				io-channels = <&s2mpu13_gpadc 5>;
+				io-channel-names = "adc-lte-temp";
+				io-channel-ranges;
+			};
+
+			sec_thermistor_6: sec_thermistor@6 {
+				compatible = "samsung,sec-thermistor";
+				status = "okay";
+				thermistor_name = "sec-wf-thermistor";
+				id = <0x2>;
+				adc_array = <0x10e 0x140 0x179 0x1bb 0x20c 0x26a 0x2d6 0x353 0x3e2 0x483 0x539 0x5f7 0x6d3 0x7b6 0x89e 0x986 0xa6c 0xb3e 0xbfc 0xca6 0xd39 0xdb1 0xe17>;
+				temp_array = <900 850 800 750 700 650 600 550 500 450
+					400 350 300 250 200 150 100 50 0 (-50)
+					(-100) (-150) (-200)>;
+				io-channels = <&s2mpu13_gpadc 6>;
+				io-channel-names = "adc-wf-temp";
+				io-channel-ranges;
+			};
+		};
+	};
+};
