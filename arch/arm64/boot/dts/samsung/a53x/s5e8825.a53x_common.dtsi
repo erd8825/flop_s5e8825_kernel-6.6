@@ -1474,12 +1474,12 @@
 			cmd_underrun_cnt = <2107>;
 		};
 
-		1080x2400@60hs {
-			mode-name = "1080x2400@60hs";
+		1080x2400@60phs {
+			mode-name = "1080x2400@60phs";
 			pmsk = <2 170 2 30247 13 4 0 0 0 0 0 0 0 0>;
 			hs-clk = <1108>;
 			esc-clk = <20>;
-			cmd_underrun_cnt = <7991>;
+			cmd_underrun_cnt = <2107>;
 		};
 
 		1080x2400@30ns {
@@ -1500,7 +1500,7 @@
 
 			a53x_panel_display_modes: a53x_panel_display_modes {
 				native-mode = <&a53x_panel_display_mode_1080x2400_120hs>;
-				exposed-mode = <&a53x_panel_display_mode_1080x2400_120hs &a53x_panel_display_mode_1080x2400_60hs &a53x_panel_display_mode_1080x2400_30ns>;
+				exposed-mode = <&a53x_panel_display_mode_1080x2400_120hs &a53x_panel_display_mode_1080x2400_60phs &a53x_panel_display_mode_1080x2400_30ns>;
 
 				a53x_panel_display_mode_1080x2400_120hs: a53x_panel_display_mode_1080x2400_120hs {
 					id = "1080x2400_120HS";
@@ -1530,22 +1530,22 @@
 					cmd_lp_ref = <2107>;
 				};
 
-				a53x_panel_display_mode_1080x2400_60hs: a53x_panel_display_mode_1080x2400_60hs {
-					id = "1080x2400_60HS";
+				a53x_panel_display_mode_1080x2400_60phs: a53x_panel_display_mode_1080x2400_60phs {
+					id = "1080x2400_60HS_120HS_TE_HW_SKIP_1";
 					width = <1080>;
 					height = <2400>;
 
 					/* Timing parameters */
 					refresh_rate = <60>;		/* Logical refresh rate */
-					refresh_mode = <1>;		/* 0: NS, 1: HS, 2: passive HS */
-					panel_refresh_rate = <60>;	/* Panel internal refresh rate */
+					refresh_mode = <2>;		/* 0: NS, 1: HS, 2: passive HS */
+					panel_refresh_rate = <120>;	/* Panel internal refresh rate */
 					panel_refresh_mode = <1>;	/* 0: NS, 1: HS */
 					panel_te_st = <0>;		/* TE rising edge */
 					panel_te_ed = <0>;		/* TE falling edge */
 					panel_te_sw_skip_count = <0>;	/* Software TE modulation */
-					panel_te_hw_skip_count = <0>;	/* Hardware TE modulation */
+					panel_te_hw_skip_count = <1>;	/* Hardware TE modulation */
 					panel_h_porch = <0 0 0>;
-					panel_v_porch = <2432 0 0>;
+					panel_v_porch = <16 0 0>;
 
 					/* DSC parameters */
 					dsc_en = <1>;			/* 0: disabled, 1: enabled */
@@ -1555,7 +1555,7 @@
 					dsc_slice_h = <40>;		/* DSC slice height */
 
 					/* DSI parameters */
-					cmd_lp_ref = <7991>;
+					cmd_lp_ref = <2107>;
 				};
 
 				a53x_panel_display_mode_1080x2400_30ns: a53x_panel_display_mode_1080x2400_30ns {
