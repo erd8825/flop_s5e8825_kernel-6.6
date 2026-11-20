@@ -1,0 +1,95 @@
+/*
+ * SAMSUNG A53X board device tree source
+ *
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *		http://www.samsung.com
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ */
+
+#define A53X_MODEL "Samsung A53X EUR OPEN REV01 based on S5E8825"
+
+#include "s5e8825.a53x_common.dtsi"
+#include "s5e8825-a53x_pm_00.dtsi"
+#include "camera/s5e8825-a53x-camera_02.dtsi"
+
+&dwmmc_2 {
+	card-detect-invert;
+};
+
+&s2mpu14_gpio {
+	ese_check_default: ese_check_default {
+		pins = "gpio_s6";
+		pmic-gpio,input-enable;
+		pmic-gpio,pull-disable;
+		pmic-gpio,drive-strength = <2>;
+		samsung,pin-con-pdn = <2>;
+		samsung,pin-pud-pdn = <0>;
+	};
+};
+
+&fixed_regulator0 {
+	gpio = <&gpf1 0 0>;
+};
+
+&dc_vibrator {
+	dc_vib-supply = <&s_l21_reg>;
+};
+
+&sm5714_fuelgauge {
+	fuelgauge,bat_id_gpio = <&s2mpu14_gpio 8 0 &s2mpu14_gpio 7 0>;
+};
+
+&ddi_vci {
+	regulator = <&s_l27_reg>;
+};
+
+&ddi_vdd3 {
+	regulator = <&l23_reg>;
+};
+
+&s_l21_reg {
+	regulator-name = "VDD_MOTOR_3P3";
+	regulator-min-microvolt = <3300000>;
+	regulator-max-microvolt = <3300000>;
+};
+
+&s_l27_reg {
+	regulator-name = "vdd_ldo27s";
+	regulator-initial-mode = <3>;
+	regulator-boot-on;
+};
+
+&l23_reg {
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1800000>;
+	regulator-boot-on;
+};
+
+&l26_reg {
+	regulator-name = "VDD_SENSOR_1P8";
+};
+
+&shub {
+	sensor-vdd-regulator = "VDD_SENSOR_1P8";
+	acc-lsm6dsotr-position = <2>;
+	mag-ak09918c-position = <7>;
+	mag-ak09918c-array = [aa 5a bd 0d 87 01 01 82 cf 36 ef cc 34 1c ff e8 fe 69 b5 5c c1 03 75 84 0c 4d a9];
+};
+
+&ese_spi {
+	check_ese = <&s2mpu14_gpio 6 0>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&ese_check_default>;
+};
+
+&tsp_stm {
+	status = "disabled";
+	tsp_io_ldo-supply = <&fixed_regulator0>;
+};
+
+&tsp_goodix {
+	status = "okay";
+};
