@@ -965,6 +965,20 @@ config CAMERA_CIS_GC02M2_OBJ
 	help
 	  Use to build GC02M2 camera sensor.
 
+config CAMERA_CIS_GD2_OBJ
+	tristate "Use GD2 camera cis"
+	depends on CAMERA_CIS_SELECT
+	default n
+	help
+	  Use to build GD2 camera sensor.
+
+config CAMERA_CIS_IMX682_OBJ
+	tristate "Use IMX682 camera cis"
+	depends on CAMERA_CIS_SELECT
+	default n
+	help
+	  Use to build IMX682 camera sensor.
+
 config CAMERA_CIS_JN1_OBJ
 	tristate "Use JN1 camera cis"
 	depends on CAMERA_CIS_SELECT
