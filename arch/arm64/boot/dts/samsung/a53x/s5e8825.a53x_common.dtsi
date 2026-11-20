@@ -27,45 +27,12 @@
 	compatible = "samsung,s5e8825", "samsung,SMDK8825";
 	board_id = <BOARD_ID>;
 	board_rev = <BOARD_REV>;
-	edtbo-rev = <0>;
 };
 
 #include "../../erd/s5e8825-cp-s5308ap-sipc.dtsi"
 
-/ {
-	fragment@dit {
-		target-path = "/";
-
-		__overlay__ {
-			#address-cells = <2>;
-			#size-cells = <1>;
-
-			dit {
-				compatible = "samsung,exynos-dit";
-				status = "okay";
-				interrupt-parent = <&gic>;
-				interrupts = <GIC_SPI INTREQ__DIT_RX0_END IRQ_TYPE_LEVEL_HIGH>,
-					<GIC_SPI INTREQ__DIT_RX1_END IRQ_TYPE_LEVEL_HIGH>,
-					<GIC_SPI INTREQ__DIT_RX2_END IRQ_TYPE_LEVEL_HIGH>,
-					<GIC_SPI INTREQ__DIT_TX_END IRQ_TYPE_LEVEL_HIGH>,
-					<GIC_SPI INTREQ__DIT_BUS_ERR IRQ_TYPE_LEVEL_HIGH>;
-				interrupt-names = "DIT-RxDst0", "DIT-RxDst1", "DIT-RxDst2", "DIT-Tx", "DIT-Err";
-				reg = <0 311754752 65536>;
-				reg-names = "dit";
-				dit_hw_capabilities = <(
-				     (0))>;
-				dit_use_tx = <1>;
-				dit_use_rx = <1>;
-				dit_use_clat = <0>;
-				dit_use_recycling = <1>;
-				dit_hal_support = <0>;
-				dit_hal_enqueue_rx = <0>;
-				dit_rx_extra_desc_ring_len = <2048>;
-				dit_irq_affinity = <2>;
-			};
-		};
-	};
-};
+#include "../../erd/s5e8825-erd8825-dit.dtsi"
+#include "../../erd/s5e8825-erd8825-mfc.dtsi"
 
 / {
 	fragment@model {
@@ -75,6 +42,26 @@
 			#address-cells = <2>;
 			#size-cells = <1>;
 			model = A53X_MODEL;
+
+			ufs-sec-driver {
+			      compatible = "samsung,ufs-sec-driver";
+			      status = "okay";
+			};
+
+			mmc-sec-driver {
+			      compatible = "samsung,mmc-sec-driver";
+			      status = "okay";
+			};
+
+			sec_usb_cb {
+				compatible = "samsung,sec_usb_cb";
+				status = "okay";
+			};
+
+			sec_usb_hook {
+				compatible = "samsung,sec_usb_hook";
+				status = "okay";
+			};
 
 			gpio_keys {
 				status = "okay";
@@ -235,11 +222,16 @@
 				audio,num-amp = <2>;
 			};
 
+			sec-audio-exynos {
+				compatible = "samsung,audio-exynos";
+				abox_dbg_size_min = <6291456>;
+				abox_slog_size_min = <0>;
+				status = "okay";
+			};
+
 			sec-audio-debug {
 				compatible = "samsung,audio-debug";
 				status = "okay";
-				abox_dbg_size_min = <6291456>;
-				abox_slog_size_min = <0>;
 			};
 
 			sound {
@@ -1166,108 +1158,11 @@
 	};
 };
 
-&ufs {
-	sec,wb-enable;
-	sec,wb-up-threshold-block = <3072>;
-	sec,wb-up-threshold-rqs = <30>;
-	sec,wb-down-threshold-block = <1536>;
-	sec,wb-down-threshold-rqs = <25>;
-	sec,wb-disable-threshold-lt = <9>;
-	sec,wb-on-delay-ms = <92>;
-	sec,wb-off-delay-ms = <4500>;
-};
 
-&chosen {
-	bootargs_ext = "transparent_hugepage=never";
-};
 
 #include "../s5e8825-dsim_pll_timing.dtsi"
-/ {
-	fragment@sec_wakeup_cpu_allocator {
-		target-path = "/";
+#include "../s5e8825_wakeup_cpu_allocator.dtsi"
 
-		__overlay__ {
-
-			sec_wakeup_cpu_allocator {
-				compatible = "samsung,sec_wakeup_cpu_allocator";
-				start_cpu_num = <6>;
-				end_cpu_num = <7>;
-			};
-		};
-	};
-};
-
-/ {
-	fragment@common {
-		target-path = "/";
-
-		__overlay__ {
-			#address-cells = <2>;
-			#size-cells = <1>;
-
-			argos {
-				compatible = "samsung,argos";
-				#address-cells = <1>;
-
-				boot_device@1 {
-					net_boost,label = "WIFI TX";
-					net_boost,node = "wlan0";
-					net_boost,slowdown;
-
-					net_boost,table {
-
-						level_0 {
-							threshold = <300>;
-							lit_min = <1920000>;
-							mif = <1352000>;
-							int = <533000>;
-							task_affinity = "enable";
-							irq_affinity = "enable";
-							hmp_boost = "enable";
-						};
-					};
-				};
-
-				boot_device@2 {
-					net_boost,label = "WIFI RX";
-					net_boost,node = "wlan0";
-					net_boost,slowdown;
-
-					net_boost,table {
-
-						level_0 {
-							threshold = <300>;
-							lit_min = <1920000>;
-							mif = <1352000>;
-							int = <533000>;
-							task_affinity = "enable";
-							irq_affinity = "enable";
-							hmp_boost = "enable";
-						};
-					};
-				};
-
-				boot_device@3 {
-					net_boost,label = "UFS";
-					net_boost,node = "";
-					net_boost,sysnode = "/sys/kernel/blk_sec_stats/transferred_bytes";
-					net_boost,interval = <1>;
-
-					net_boost,table {
-
-						level_0 {
-							threshold = <400>;
-							big_min = <2208000>;
-							lit_min = <1728000>;
-							int = <800000>;
-							mif = <1352000>;
-						};
-					};
-				};
-			};
-		};
-	};
-};
 
 &ufs {
 	vcc-supply = <&s_l24_reg>;
@@ -1511,9 +1406,9 @@
 
 &udc {
 	status = "okay";
+	lazy-vbus-up;
 
 	dwc3 {
-		dr_mode = "peripheral";
 		maximum-speed = "high-speed";
 	};
 };
@@ -1619,7 +1514,7 @@
 	skip-init-mmc-scan;
 	ssc-rate-mfr = <4>;
 	ssc-rate-mrr = <27>;
-	qos-dvfs-level = <266000>;
+	qos-dvfs-level = <400000>;
 	fifo-depth = <64>;
 	desc-size = <4>;
 	card-detect-delay = <200>;
