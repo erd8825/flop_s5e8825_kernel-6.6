@@ -29,272 +29,6 @@
 			smd: samsung_mobile_device {
 				compatible = "simple-bus";
 
-				input_booster {
-					status = "okay";
-					compatible = "input_booster";
-					max_resource_count = "7";
-					max_cluster_count = "3";
-					#address-cells = <1>;
-					#size-cells = <0>;
-
-					/* Each Cpu Cluster Start Cpu */
-					cpu_cluster_policy = "7,4,0";
-
-					/* < CLUSTER2, CLUSTER1, CLUSTER0, MIF, INT, HMP, UCC> */
-					ib_release_values = "0,0,0,0,0,0,0";
-
-					/* Select Allowed Resource Index Group */
-					allowed_resources = "1,3,4";
-
-					booster_key@1 {
-						input_booster,label = "key";
-						input_booster,type = <0>;
-						input_booster,head_time = <500>;
-						input_booster,tail_time = <0>;
-
-						inputbooster,resource {
-							compatible = "resource";
-
-							resource@1 {
-								resource,label = "cluster1";
-								resource,value = <1536000 0>;
-							};
-
-							resource@4 {
-								resource,label = "mif";
-								resource,value = <0 0>;
-							};
-
-							resource@5 {
-								resource,label = "int";
-								resource,value = <0 0>;
-							};
-						};
-					};
-
-					booster_key@2 {
-						input_booster,label = "touchkey";
-						input_booster,type = <1>;
-						input_booster,head_time = <0>;
-						input_booster,tail_time = <200>;
-
-						inputbooster,resource {
-							compatible = "resource";
-
-							resource@1 {
-								resource,label = "cluster1";
-								resource,value = <1536000 0>;
-							};
-
-							resource@4 {
-								resource,label = "mif";
-								resource,value = <0 0>;
-							};
-
-							resource@5 {
-								resource,label = "int";
-								resource,value = <0 0>;
-							};
-						};
-					};
-
-					booster_key@3 {
-						input_booster,label = "touch";
-						input_booster,type = <2>;	/* BOOSTER_DEVICE_TOUCH */
-
-						/* Time table */
-						input_booster,head_time = <130>;
-						input_booster,tail_time = <500>;
-
-						inputbooster,resource {
-							compatible = "resource";
-
-							resource@1 {
-								resource,label = "cluster1";
-								resource,value = <1152000 1056000>;
-							};
-
-							resource@4 {
-								resource,label = "mif";
-								resource,value = <1014000 1014000>;
-							};
-
-							resource@5 {
-								resource,label = "int";
-								resource,value = <0 0>;
-							};
-						};
-					};
-
-					booster_key@4 {
-						input_booster,label = "multitouch";
-						input_booster,type = <3>;	/* BOOSTER_DEVICE_MULTITOUCH */
-
-						/* Time table */
-						input_booster,head_time = <1000>;
-						input_booster,tail_time = <500>;
-
-						inputbooster,resource {
-							compatible = "resource";
-
-							resource@1 {
-								resource,label = "cluster1";
-								resource,value = <1152000 1056000>;
-							};
-
-							resource@4 {
-								resource,label = "mif";
-								resource,value = <1014000 1014000>;
-							};
-
-							resource@5 {
-								resource,label = "int";
-								resource,value = <0 0>;
-							};
-						};
-					};
-
-					booster_key@5 {
-						input_booster,label = "keyboard";
-						input_booster,type = <4>;	/* BOOSTER_DEVICE_KEYBOARD */
-
-						/* Time table */
-						input_booster,head_time = <130>;
-						input_booster,tail_time = <0>;
-
-						inputbooster,resource {
-							compatible = "resource";
-
-							resource@1 {
-								resource,label = "cluster1";
-								resource,value = <1440000 1056000>;
-							};
-
-							resource@4 {
-								resource,label = "mif";
-								resource,value = <1014000 1014000>;
-							};
-
-							resource@5 {
-								resource,label = "int";
-								resource,value = <0 0>;
-							};
-						};
-					};
-
-					booster_key@6 {
-						input_booster,label = "mouse";
-						input_booster,type = <5>;	/* BOOSTER_DEVICE_MOUSE */
-
-						/* Time table */
-						input_booster,head_time = <130>;
-						input_booster,tail_time = <500>;
-
-						inputbooster,resource {
-							compatible = "resource";
-
-							resource@1 {
-								resource,label = "cluster1";
-								resource,value = <1440000 1056000>;
-							};
-
-							resource@4 {
-								resource,label = "mif";
-								resource,value = <1014000 1014000>;
-							};
-
-							resource@5 {
-								resource,label = "int";
-								resource,value = <0 0>;
-							};
-						};
-					};
-
-					booster_key@7 {
-						input_booster,label = "mouse_wheel";
-						input_booster,type = <6>;	/* BOOSTER_DEVICE_MOUSE */
-
-						/* Time table */
-						input_booster,head_time = <130>;
-						input_booster,tail_time = <0>;
-
-						inputbooster,resource {
-							compatible = "resource";
-
-							resource@1 {
-								resource,label = "cluster1";
-								resource,value = <1440000 0>;
-							};
-
-							resource@4 {
-								resource,label = "mif";
-								resource,value = <1014000 0>;
-							};
-
-							resource@5 {
-								resource,label = "int";
-								resource,value = <0 0>;
-							};
-						};
-					};
-
-					booster_key@8 {
-						input_booster,label = "pen_hover";
-						input_booster,type = <7>;	/* BOOSTER_DEVICE_MOUSE */
-
-						/* Time table */
-						input_booster,head_time = <130>;
-						input_booster,tail_time = <500>;
-
-						inputbooster,resource {
-							compatible = "resource";
-
-							resource@1 {
-								resource,label = "cluster1";
-								resource,value = <1440000 1056000>;
-							};
-
-							resource@4 {
-								resource,label = "mif";
-								resource,value = <0 0>;
-							};
-
-							resource@5 {
-								resource,label = "int";
-								resource,value = <0 0>;
-							};
-						};
-					};
-
-					booster_key@9 {
-						input_booster,label = "pen";
-						input_booster,type = <8>;	/* BOOSTER_DEVICE_MOUSE */
-
-						/* Time table */
-						input_booster,head_time = <200>;
-						input_booster,tail_time = <600>;
-
-						inputbooster,resource {
-							compatible = "resource";
-
-							resource@1 {
-								resource,label = "cluster1";
-								resource,value = <1728000 1152000>;
-							};
-
-							resource@4 {
-								resource,label = "mif";
-								resource,value = <1014000 1014000>;
-							};
-
-							resource@5 {
-								resource,label = "int";
-								resource,value = <0 0>;
-							};
-						};
-					};
-				};
-
 				kq-mesh {
 					compatible = "samsung,kq-mesh";
 					status = "okay";
@@ -910,6 +644,8 @@
 		};
 	};
 };
+
+#include "../common/input_booster_s5e8825_k66-1.dtsi"
 
 / {
 	fragment@freq_hop {
@@ -1854,83 +1590,7 @@
 	};
 };
 
-/ {
-	fragment@sec_debug {
-		target-path = "/";
-
-		__overlay__ {
-
-			sec_debug {
-				compatible = "samsung,sec_debug";
-				status = "okay";
-				memory-region = <&sec_debug_next>;
-				bdev_path = "/dev/block/by-name/debug";
-			};
-		};
-	};
-};
-
-/ {
-	fragment@sec_debug_built {
-		target-path = "/";
-
-		__overlay__ {
-
-			sec_debug_built {
-				compatible = "samsung,sec_debug_built";
-				status = "okay";
-				memory-region = <&sec_debug_next>;
-			};
-		};
-	};
-};
-
-/ {
-	fragment@sec_debug_test {
-		target-path = "/";
-
-		__overlay__ {
-
-			sec_debug_test_device {
-				compatible = "samsung,sec_debug_test";
-				status = "okay";
-			};
-		};
-	};
-};
-
-/ {
-	fragment@sec_debug_reset_reason {
-		target-path = "/";
-
-		__overlay__ {
-
-			sec_debug_reset_reason {
-				compatible = "samsung,sec_debug_reset_reason";
-
-				/*
-				* power_off_src = [OFFSRC2[0],...,[7],]OFFSRC1[0],...,[7]
-				* power_on_src = [ONSRC2[0],...,[7],]ONSRC1[0],...,[7]
-				* rst_stat = RST_STAT[0],...,[31]
-				*/
-				power_off_src = "OI", "RSV1", "RSV2", "RSV3",
-						"RSV4", "RSV5", "RSV6", "RSV7",
-						"SUB_OFF", "TSD", "TIMEOUT", "LDO_SYS_OK",
-						"PWRHOLD", "WTSR_TOUT", "SMPL_TOUT", "UVLOB";
-				power_on_src = "PWRONB", "JIGONB", "ACOKB", "MRST",
-						"ALARM0/1", "INSTACOKB", "SMPL", "WTSR";
-			};
-		};
-	};
-};
-
-&reserved_memory {
-
-	sec_debug_next: sec_debug_next {
-		reg = <0 2434793472 2097152>;
-		no-map;
-	};
-};
+#include "../s5e8825_samsung_debug.dtsi"
 
 #include "../sm5451_charger.dtsi"
 
@@ -2731,13 +2391,6 @@
 				light-position = <25 80 3 7 2 0>;
 				pressure-sw-offset = <4294967230>;
 			};
-
-			sec_reloc_gpio: samsung,reloc_gpio {
-				compatible = "samsung,reloc_gpio";
-				status = "okay";
-				sec,gpio-label = "reloc_gpio";
-				sec,reloc-base = <0>;
-			};
 		};
 	};
 };
@@ -3106,45 +2759,12 @@
 	compatible = "samsung,s5e8825", "samsung,ERD8825";
 	board_id = <1>;
 	board_rev = <0>;
-	edtbo-rev = <0>;
 };
 
 #include "../../erd/s5e8825-cp-s5308ap-sipc.dtsi"
 
-/ {
-	fragment@dit {
-		target-path = "/";
-
-		__overlay__ {
-			#address-cells = <2>;
-			#size-cells = <1>;
-
-			dit {
-				compatible = "samsung,exynos-dit";
-				status = "okay";
-				interrupt-parent = <&gic>;
-				interrupts = <GIC_SPI INTREQ__DIT_RX0_END IRQ_TYPE_LEVEL_HIGH>,
-					<GIC_SPI INTREQ__DIT_RX1_END IRQ_TYPE_LEVEL_HIGH>,
-					<GIC_SPI INTREQ__DIT_RX2_END IRQ_TYPE_LEVEL_HIGH>,
-					<GIC_SPI INTREQ__DIT_TX_END IRQ_TYPE_LEVEL_HIGH>,
-					<GIC_SPI INTREQ__DIT_BUS_ERR IRQ_TYPE_LEVEL_HIGH>;
-				interrupt-names = "DIT-RxDst0", "DIT-RxDst1", "DIT-RxDst2", "DIT-Tx", "DIT-Err";
-				reg = <0 311754752 65536>;
-				reg-names = "dit";
-				dit_hw_capabilities = <(
-				     (0))>;
-				dit_use_tx = <1>;
-				dit_use_rx = <1>;
-				dit_use_clat = <0>;
-				dit_use_recycling = <1>;
-				dit_hal_support = <0>;
-				dit_hal_enqueue_rx = <0>;
-				dit_rx_extra_desc_ring_len = <2048>;
-				dit_irq_affinity = <2>;
-			};
-		};
-	};
-};
+#include "../../erd/s5e8825-erd8825-dit.dtsi"
+#include "../../erd/s5e8825-erd8825-mfc.dtsi"
 
 / {
 	fragment@model {
@@ -3154,6 +2774,26 @@
 			#address-cells = <2>;
 			#size-cells = <1>;
 			model = A53X_MODEL;
+
+			ufs-sec-driver {
+			      compatible = "samsung,ufs-sec-driver";
+			      status = "okay";
+			};
+
+			mmc-sec-driver {
+			      compatible = "samsung,mmc-sec-driver";
+			      status = "okay";
+			};
+
+			sec_usb_cb {
+				compatible = "samsung,sec_usb_cb";
+				status = "okay";
+			};
+
+			sec_usb_hook {
+				compatible = "samsung,sec_usb_hook";
+				status = "okay";
+			};
 
 			gpio_keys {
 				status = "okay";
@@ -3314,11 +2954,16 @@
 				audio,num-amp = <2>;
 			};
 
+			sec-audio-exynos {
+				compatible = "samsung,audio-exynos";
+				abox_dbg_size_min = <6291456>;
+				abox_slog_size_min = <0>;
+				status = "okay";
+			};
+
 			sec-audio-debug {
 				compatible = "samsung,audio-debug";
 				status = "okay";
-				abox_dbg_size_min = <6291456>;
-				abox_slog_size_min = <0>;
 			};
 
 			sound {
@@ -4245,108 +3890,11 @@
 	};
 };
 
-&ufs {
-	sec,wb-enable;
-	sec,wb-up-threshold-block = <3072>;
-	sec,wb-up-threshold-rqs = <30>;
-	sec,wb-down-threshold-block = <1536>;
-	sec,wb-down-threshold-rqs = <25>;
-	sec,wb-disable-threshold-lt = <9>;
-	sec,wb-on-delay-ms = <92>;
-	sec,wb-off-delay-ms = <4500>;
-};
 
-&chosen {
-	bootargs_ext = "transparent_hugepage=never";
-};
 
 #include "../s5e8825-dsim_pll_timing.dtsi"
-/ {
-	fragment@sec_wakeup_cpu_allocator {
-		target-path = "/";
+#include "../s5e8825_wakeup_cpu_allocator.dtsi"
 
-		__overlay__ {
-
-			sec_wakeup_cpu_allocator {
-				compatible = "samsung,sec_wakeup_cpu_allocator";
-				start_cpu_num = <6>;
-				end_cpu_num = <7>;
-			};
-		};
-	};
-};
-
-/ {
-	fragment@common {
-		target-path = "/";
-
-		__overlay__ {
-			#address-cells = <2>;
-			#size-cells = <1>;
-
-			argos {
-				compatible = "samsung,argos";
-				#address-cells = <1>;
-
-				boot_device@1 {
-					net_boost,label = "WIFI TX";
-					net_boost,node = "wlan0";
-					net_boost,slowdown;
-
-					net_boost,table {
-
-						level_0 {
-							threshold = <300>;
-							lit_min = <1920000>;
-							mif = <1352000>;
-							int = <533000>;
-							task_affinity = "enable";
-							irq_affinity = "enable";
-							hmp_boost = "enable";
-						};
-					};
-				};
-
-				boot_device@2 {
-					net_boost,label = "WIFI RX";
-					net_boost,node = "wlan0";
-					net_boost,slowdown;
-
-					net_boost,table {
-
-						level_0 {
-							threshold = <300>;
-							lit_min = <1920000>;
-							mif = <1352000>;
-							int = <533000>;
-							task_affinity = "enable";
-							irq_affinity = "enable";
-							hmp_boost = "enable";
-						};
-					};
-				};
-
-				boot_device@3 {
-					net_boost,label = "UFS";
-					net_boost,node = "";
-					net_boost,sysnode = "/sys/kernel/blk_sec_stats/transferred_bytes";
-					net_boost,interval = <1>;
-
-					net_boost,table {
-
-						level_0 {
-							threshold = <400>;
-							big_min = <2208000>;
-							lit_min = <1728000>;
-							int = <800000>;
-							mif = <1352000>;
-						};
-					};
-				};
-			};
-		};
-	};
-};
 
 &ufs {
 	vcc-supply = <&s_l24_reg>;
@@ -4590,9 +4138,9 @@
 
 &udc {
 	status = "okay";
+	lazy-vbus-up;
 
 	dwc3 {
-		dr_mode = "peripheral";
 		maximum-speed = "high-speed";
 	};
 };
@@ -4698,7 +4246,7 @@
 	skip-init-mmc-scan;
 	ssc-rate-mfr = <4>;
 	ssc-rate-mrr = <27>;
-	qos-dvfs-level = <266000>;
+	qos-dvfs-level = <400000>;
 	fifo-depth = <64>;
 	desc-size = <4>;
 	card-detect-delay = <200>;
