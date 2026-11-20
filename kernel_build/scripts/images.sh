@@ -29,7 +29,10 @@ build_images() {
     cd "$DLKM_RAMDISK_DIR"
     find . | cpio --quiet -o -H newc -R root:root | lz4 -9cl > "../ramdisk_dlkm.lz4"
 
-    clang -std=c11 -D_FILE_OFFSET_BITS=64 -Os \
+    "$AC_R510928_DIR/bin/clang" --target=x86_64-unknown-linux-musl \
+        --sysroot="$KDIR/../../../prebuilts/build-tools/sysroots/x86_64-unknown-linux-musl" \
+        -fuse-ld=lld --rtlib=compiler-rt --unwindlib=none \
+        -std=c11 -D_FILE_OFFSET_BITS=64 -Os -static \
         -o "$TMPDIR/vendor_boot_repack_host" \
         "$KDIR/kernel_build/scripts/vendor_boot_repack.c" || exit 1
     "$TMPDIR/vendor_boot_repack_host" "$PREBUILT_VENDOR_BOOT" \
