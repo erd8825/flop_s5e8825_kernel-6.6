@@ -1,0 +1,1091 @@
+/*
+ * Samsung Exynos SoC series Pablo driver
+ *
+ * Copyright (c) 2023 Samsung Electronics Co., Ltd
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ */
+
+/ {
+	fragment@camera {
+		target-path = "/";
+
+		__overlay__ {
+			#address-cells = <2>;
+			#size-cells = <1>;
+			interrupt-parent = <&gic>;
+
+		};
+	};
+};
+
+#include "module_imx682.dtsi"
+
+#include "module_imx616.dtsi"
+
+#include "module_gd2.dtsi"
+
+#include "module_imx258.dtsi"
+
+#include "module_gc5035.dtsi"
+
+#include "module_gc5035_macro.dtsi"
+
+#include "module_hi1336.dtsi"
+
+#include "module_gw1.dtsi"
+
+
+/ {
+	fragment@camera {
+		target-path = "/";
+		__overlay__ {
+is_flash_gpio: is-flash-gpio@0 {
+				compatible = "samsung,sensor-flash-sm5714";
+				sensor-module = <&is_sensor_imx682>,<&is_sensor_gc5035_macro>;
+				id = <0 3>;
+				status = "okay";
+				flash-gpio = <&gpp2 2 1>;
+				torch-gpio = <&gpp2 3 1>;
+			};
+
+			d_phy_setfile: d_phy_setfile@00 {
+
+				comm {
+
+					/* bias */
+					0  = <4096 0 32 16 IDX_BIA_VAL 0>; /* M_BIAS_CON0 */
+					1  = <4100 0 32 272 IDX_BIA_VAL 0>; /* M_BIAS_CON1 */
+					2  = <4104 0 32 12835 IDX_BIA_VAL 0>; /* M_BIAS_CON2 */
+					3  = <4112 0 32 512 IDX_BIA_VAL 0>; /* M_BIAS_CON4 */
+
+					/* clock */
+					4 = <4 0 32 5200 IDX_FIX_VAL 0>; /* SC_GNR_CON1 */
+					5 = <8 0 32 12 IDX_FIX_VAL 0>; /* SC_ANA_CON0 */
+					6 = <12 0 32 56059 IDX_FIX_VAL 0>; /* SC_ANA_CON1 */
+					7 = <16 0 32 2 IDX_FIX_VAL 0>; /* SC_ANA_CON2 */
+					8 = <20 0 32 34304 IDX_FIX_VAL 0>; /* SC_ANA_CON3 */
+					9 = <24 0 32 16384 IDX_FIX_VAL 0>; /* SC_ANA_CON4 */
+					10 = <28 0 32 4095 IDX_FIX_VAL 0>; /* SC_ANA_CON5 */
+					11 = <48 0 32 769 IDX_FIX_VAL 0>; /* SC_TIME_CON0 */
+
+					/* Enable should be set at last. */
+					12 = <0 0 32 1 IDX_FIX_VAL 0>; /* SC_GNR_CON0, Phy clock enable */
+				};
+
+				lane {
+					0  = <4 0 32 5200 IDX_FIX_VAL 4>; /* SD_GNR_CON1 */
+					1  = <8 0 32 12 IDX_FIX_VAL 4>; /* SD_ANA_CON0 */
+					2  = <12 0 32 56059 IDX_FIX_VAL 4>; /* SD_ANA_CON1 */
+					3  = <16 0 32 2 IDX_FIX_VAL 4>; /* SD_ANA_CON2 */
+					4  = <16 8  2 0 IDX_SKW_DLY 4>; /* SD_ANA_CON2 */
+					5  = <20 0 32 34304 IDX_FIX_VAL 4>; /* SD_ANA_CON3 */
+					6  = <24 0 32 16384 IDX_FIX_VAL 4>; /* SD_ANA_CON4 */
+					7  = <36 0 32 64 IDX_FIX_VAL 4>; /* SD_ANA_CON7 */
+					8  = <48 0  8 0 IDX_STL_VAL 4>; /* SD_TIME_CON0 */
+					9  = <48 8  1 0 IDX_STL_CLK 4>; /* SD_TIME_CON0 */
+					10 = <52 0 32 3 IDX_FIX_VAL 4>; /* SD_TIME_CON1 */
+					11 = <64 0  1 1 IDX_SKW_CAL 4>; /* SD_DESKEW_CON0 */
+					12 = <80 0 32 2074 IDX_FIX_VAL 4>; /* SD_DESKEW_CON4 */
+
+					/* Enable should be set at last. */
+					13 = <0 0 32 1 IDX_FIX_VAL 4>; /* SD_GNR_CON0 , Phy data enable */
+				};
+			};
+
+			/* REAR CAMERA */
+			is_sensor0: is_sensor0@15030000 {
+				#address-cells = <1>;
+				#size-cells = <1>;
+				scenario = <SENSOR_SCENARIO_NORMAL>;	/* Normal, Vision, OIS etc */
+				id = <0>;
+				csi_ch = <0>;
+				status = "okay";
+				use_cphy = <1>;
+				interrupts = <0 INTREQ__CSIS0 IRQ_TYPE_LEVEL_HIGH>; /* MIPI-CSI0 */
+				interrupt-names = "csi";
+				phys = <&mipi_phy_csis0_m0s4s4s4s4s2s1 0>;
+				phy_setfile = <&c_phy_setfile>;
+				phy_tune_default_mode = "2304 1728 120";
+			};
+
+			/* Bokeh CAMERA */
+			is_sensor1: is_sensor1@15040000 {
+				#address-cells = <1>;
+				#size-cells = <1>;
+				reg = <0 352714752 4096>, /* MIPI-CSI3 */
+					<0 353304576 65536>; /* PHY: M0S4S4S4S4S2S1 */
+				scenario = <SENSOR_SCENARIO_NORMAL>;    /* Normal, Vision, OIS etc */
+				id = <2>;
+				csi_ch = <3>;
+				status = "okay";
+				use_cphy = <0>;
+				interrupts = <0 INTREQ__CSIS3 IRQ_TYPE_LEVEL_HIGH>; /* MIPI-CSI3 */
+				interrupt-names = "csi";
+				phys = <&mipi_phy_csis3_m0s4s4s4s4s2s1 0>;
+				phy_setfile = <&d_phy_setfile>;
+			};
+
+			/* UW CAMERA */
+			is_sensor2: is_sensor2@15050000 {
+				#address-cells = <1>;
+				#size-cells = <1>;
+				reg = <0 352583680 4096>, /* MIPI-CSI1 */
+					<0 353304576 65536>; /* PHY: M0S4S4S4S4S2S1 */
+				scenario = <SENSOR_SCENARIO_NORMAL>;    /* Normal, Vision, OIS etc */
+				id = <4>;
+				csi_ch = <1>;
+				status = "okay";
+				interrupts = <0 INTREQ__CSIS1 IRQ_TYPE_LEVEL_HIGH>; /* MIPI-CSI1 */
+				interrupt-names = "csi";
+				phys = <&mipi_phy_csis1_m0s4s4s4s4s2s1 0>;
+				phy_setfile = <&d_phy_setfile>;
+			};
+
+			/* Front CAMERA */
+			is_sensor4: is_sensor4@15070000 {
+				#address-cells = <1>;
+				#size-cells = <1>;
+				reg = <0 352649216 4096>, /* MIPI-CSI2 */
+					<0 353304576 65536>; /* PHY: M0S4S4S4S4S2S1 */
+				scenario = <SENSOR_SCENARIO_NORMAL>;    /* Normal, Vision, OIS etc */
+				id = <1>;
+				csi_ch = <2>;
+				status = "okay";
+				interrupts = <0 INTREQ__CSIS2 IRQ_TYPE_LEVEL_HIGH>; /* MIPI-CSI2 */
+				phys = <&mipi_phy_csis2_m0s4s4s4s4s2s1 0>;
+				phy_setfile = <&d_phy_setfile>;
+			};
+
+			/* Macro CAMERA : 2+2 lane */
+			is_sensor3: is_sensor3@15060000 {
+				#address-cells = <1>;
+				#size-cells = <1>;
+				reg = <0 352780288 4096>, /* MIPI-CSI4 */
+					<0 353304576 65536>; /* PHY: M0S4S4S4S4S2S1 */
+				scenario = <SENSOR_SCENARIO_NORMAL>;    /* Normal, Vision, OIS etc */
+				id = <3>;
+				csi_ch = <4>;
+				status = "okay";
+				interrupts = <0 INTREQ__CSIS4 IRQ_TYPE_LEVEL_HIGH>; /* MIPI-CSI2 */
+				phys = <&mipi_phy_csis4_m0s4s4s4s4s2s1 0>;
+				phy_setfile = <&phy_setfile_e>;
+			};
+		};
+	};
+};
+
+&pinctrl_1 {
+
+	hsi2c29_bus: hsi2c29-bus {
+		samsung,pins = "gpm17-0", "gpm18-0";
+		samsung,pin-function = <2>;
+		samsung,pin-pud = <3>;
+		samsung,pin-drv = <0>;
+	};
+
+	/* FRONT I2C */
+	hsi2c29_bus_in: hsi2c29-bus-in {
+		samsung,pins = "gpm17-0", "gpm18-0";
+		samsung,pin-function = <0>; /* 0: Input, 1: Output, 2: Func */
+		samsung,pin-pud = <3>;      /* 0: NP, 1: PD, 2: Reserved, 3: PU */
+		samsung,pin-drv = <0>;      /* 0: x1, 1: x2, 2: x3, 3: x4 */
+	};
+
+	/* WIDE I2C */
+	hsi2c21_bus: hsi2c21-bus {
+		samsung,pins = "gpm0-0", "gpm1-0";
+		samsung,pin-function = <2>; /* 0: Input, 1: Output, 2: Func */
+		samsung,pin-pud = <3>;      /* 0: NP, 1: PD, 2: Reserved, 3: PU */
+		samsung,pin-drv = <0>;      /* 0: x1, 1: x2, 2: x3, 3: x4 */
+	};
+
+	hsi2c21_bus_in: hsi2c21-bus-in {
+		samsung,pins = "gpm0-0", "gpm1-0";
+		samsung,pin-function = <0>; /* 0: Input, 1: Output, 2: Func */
+		samsung,pin-pud = <3>;      /* 0: NP, 1: PD, 2: Reserved, 3: PU */
+		samsung,pin-drv = <0>;      /* 0: x1, 1: x2, 2: x3, 3: x4 */
+	};
+
+	/* BOKEH_UW_MACRO I2C */
+	hsi2c22_bus: hsi2c22-bus {
+		samsung,pins = "gpm2-0", "gpm3-0";
+		samsung,pin-function = <3>; /* 0: Input, 1: Output, 2: Func */
+		samsung,pin-pud = <3>;      /* 0: NP, 1: PD, 2: Reserved, 3: PU */
+		samsung,pin-drv = <0>;      /* 0: x1, 1: x2, 2: x3, 3: x4 */
+	};
+
+	/* BOKEH_UW_MACRO I2C */
+	hsi2c22_bus_in: hsi2c22-bus-in {
+		samsung,pins = "gpm2-0", "gpm3-0";
+		samsung,pin-function = <0>; /* 0: Input, 1: Output, 2: Func */
+		samsung,pin-pud = <3>;      /* 0: NP, 1: PD, 2: Reserved, 3: PU */
+		samsung,pin-drv = <0>;      /* 0: x1, 1: x2, 2: x3, 3: x4 */
+	};
+
+	/* AF_EEP I2C */
+	hsi2c23_bus: hsi2c23-bus {
+		samsung,pins = "gpm4-0", "gpm5-0";
+		samsung,pin-function = <2>; /* 0: Input, 1: Output, 2: Func */
+		samsung,pin-pud = <3>;      /* 0: NP, 1: PD, 2: Reserved, 3: PU */
+		samsung,pin-drv = <0>;      /* 0: x1, 1: x2, 2: x3, 3: x4 */
+	};
+
+	/* AF_EEP I2C */
+	hsi2c23_bus_in: hsi2c23-bus-in {
+		samsung,pins = "gpm4-0", "gpm5-0";
+		samsung,pin-function = <0>; /* 0: Input, 1: Output, 2: Func */
+		samsung,pin-pud = <3>;      /* 0: NP, 1: PD, 2: Reserved, 3: PU */
+		samsung,pin-drv = <0>;      /* 0: x1, 1: x2, 2: x3, 3: x4 */
+	};
+
+	/* MCU I2C */
+	hsi2c25_bus: hsi2c25-bus {
+		samsung,pins = "gpm8-0", "gpm9-0";
+		samsung,pin-function = <2>; /* 0: Input, 1: Output, 2: Func */
+		samsung,pin-pud = <3>;      /* 0: NP, 1: PD, 2: Reserved, 3: PU */
+		samsung,pin-drv = <0>;      /* 0: x1, 1: x2, 2: x3, 3: x4 */
+	};
+
+	ois_ldo_en: ois-ldo-en {
+		samsung,pins = "gpm19-0";
+		samsung,pin-function = <0>;
+		samsung,pin-pud = <1>;
+		samsung,pin-con-pdn = <2>;
+		samsung,pin-pud-pdn = <1>;
+	};
+};
+
+&pinctrl_6 {
+
+	is_flash: is-flash {
+		samsung,pins = "gpp2-2", "gpp2-3";
+		samsung,pin-function = <1>; /* 0: Input, 1: Output, 2: Func */
+		samsung,pin-pud = <1>;      /* 0: NP, 1: PD, 2: Reserved, 3: PU */
+		samsung,pin-drv = <0>;      /* 0: x1, 1: x2, 2: x3, 3: x4 */
+		samsung,pin-con-pdn = <3>;  /* 0: Output0, 1: Output1, 2: Input, 3: Prev */
+	};
+
+	mcu_n_rst: mcu-n-rst {
+		samsung,pins = "gpp2-7";
+		samsung,pin-function = <1>; /* 0: Input, 1: Output, 2: Func */
+		samsung,pin-pud = <3>;      /* 0: NP, 1: PD, 2: Reserved, 3: PU */
+		samsung,pin-con-pdn = <0>;  /* 0: Output0, 1: Output1, 2: Input, 3: Prev */
+		samsung,pin-pud-pdn = <3>;  /* 0: NP, 1: PD, 2: Reserved, 3: PU */
+	};
+};
+
+&hsi2c_9 {
+
+	sm5714-fled@49 {
+		compatible = "siliconmitus,sm5714-fled";
+		status = "okay";
+		reg = <73>;
+		flash-gpio = <&gpp2 2 0>;
+		torch-gpio = <&gpp2 3 0>;
+		flash-brightness = <10>; /* 0(300mA), 1(700mA), 2(800mA), 3(900mA) ~ 15(1500mA) : 50mA Step */
+		preflash-brightness = <4>;
+		torch-brightness = <4>; /* 0(50mA) ~ 7(225mA) : 25mA Step */
+		torch-brightness-levels = <0 1 2 5 7>;
+		timeout = <255>;
+	};
+};
+
+&hsi2c_29 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	gpios = <&gpm17 0 0 &gpm18 0 0>;
+	status = "okay";
+	clock-frequency = <1000000>;
+	samsung,reset-before-trans;
+	samsung,fast-plus-mode;
+	pinctrl-names = "default","on_i2c","off_i2c";
+	pinctrl-0 = <&hsi2c29_bus_in>;
+	pinctrl-1 = <&hsi2c29_bus>;
+	pinctrl-2 = <&hsi2c29_bus_in>;
+
+	is-imx616@34 {
+		compatible = "samsung,exynos-is-cis-imx616";
+		sensor-module = <&is_sensor_imx616>;
+		reg = <26>; /* 1 bit right shift */
+		id = <1>; /* matching is_sensor id */
+		sensor_f_number = <220>;	/* f number 2.2 */
+		setfile = "setB";
+		use_initial_ae; /* for initial AE of face unlock */
+		rev_reg = <24 1 33>;
+		status = "okay";
+	};
+
+	is-gd2@20 {
+		compatible = "samsung,exynos-is-cis-gd2";
+		sensor-module = <&is_sensor_gd2>;
+		reg = <16>; /* 1 bit right shift */
+		id = <1>; /* matching is_sensor id */
+		sensor_f_number = <220>;	/* f number 2.2 */
+		setfile = "setB";
+		use_initial_ae; /* for initial AE of face unlock */
+		status = "okay";
+	};
+};
+
+&hsi2c_21 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	gpios = <&gpm0 0 0 &gpm1 0 0>;
+	status = "okay";
+	clock-frequency = <1000000>;
+	samsung,reset-before-trans;
+	samsung,fast-plus-mode;
+	pinctrl-names = "default","on_i2c","off_i2c";
+	pinctrl-0 = <&hsi2c21_bus_in>;
+	pinctrl-1 = <&hsi2c21_bus>;
+	pinctrl-2 = <&hsi2c21_bus_in>;
+
+	is-imx682@34 {
+		compatible = "samsung,exynos-is-cis-imx682";
+		sensor-module = <&is_sensor_imx682>;
+		reg = <26>; /* 1 bit right shift */
+		id = <0>; /* matching is_sensor id */
+		sensor_f_number = <180>;	/* f number 1.8 */
+		setfile = "setB";
+		rev_reg = <24 1 16>;
+		status = "okay";
+	};
+
+	is-gw1@5A {
+		compatible = "samsung,exynos-is-cis-gw1";
+		sensor-module = <&is_sensor_gw1>;
+		reg = <45>; /* 1 bit right shift */
+		id = <0>; /* matching is_sensor id */
+		sensor_f_number = <180>;	/* f number 1.8 */
+		setfile = "setA";
+		status = "okay";
+	};
+};
+
+&hsi2c_23 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	gpios = <&gpm4 0 0 &gpm5 0 0>;
+	status = "okay";
+	clock-frequency = <1000000>;
+	samsung,reset-before-trans;
+	samsung,fast-plus-mode;
+	pinctrl-names = "default","on_i2c","off_i2c";
+	pinctrl-0 = <&hsi2c23_bus_in>;
+	pinctrl-1 = <&hsi2c23_bus>;
+	pinctrl-2 = <&hsi2c23_bus_in>;
+
+	rear_eeprom@50 {
+		compatible = "samsung,rear-eeprom-i2c";
+		reg = <80>;
+		rom_power_position = <0>;
+		rom_size = <18800>;
+		cal_map_es_version = <1>;
+		camera_module_es_version = "A";
+
+		/* 0 header */
+		header_crc_check_list = <0 251 252>;
+
+		/*
+		* 1 Cross talk
+		* 2 AF
+		* 3 PDAF
+		* 4 AWB
+		* 5 LSC
+		*/
+		crc_check_list = <464 4155 4156
+				4208 6283 6284
+				7360 7419 7420
+				7424 9403 9404
+				11600 11627 11628
+				11632 12651 12652
+				>;
+
+		/* Master */
+		rom_header_version_start_addr = <110>;
+		rom_header_cal_data_start_addr = <256>;
+		rom_header_cal_map_ver_start_addr = <144>;
+
+		rom_header_project_name_start_addr = <152>;
+		rom_header_module_id_addr = <174>; /* 40 + reserved bytes */
+		rom_header_sensor_id_addr = <184>;
+		rom_awb_master_addr = <11600>;
+
+		/* Dual cal slave 0 - Bokeh DualCal info data (Set Cal) */
+		rom_dualcal_slave0_start_addr = <4208>;
+		rom_dualcal_slave0_size = <2060>; /* 2060 */
+
+		/* Rear Crosstalk Cal data */
+		rom_xtc_cal_data_start_addr = <464>;
+		rom_xtc_cal_data_size = <13608>;
+		rom_xtc_cal_data_addr_list = <464 3488>;
+		rom_af_cal_addr = <7368 7360>; /*AF position inf 0 Near Far */
+		use_standard_cal;
+		rom_standard_cal_start_addr = <11600>;
+		rom_standard_cal_end_addr = <12655>;
+		rom_standard_cal_sec2lsi_end_addr = <13199>;
+		rom_awb_start_addr = <11600>;
+		rom_awb_end_addr = <11607>;
+		rom_shading_start_addr = <11632>;
+		rom_shading_end_addr = <12648>;
+		rom_factory_start_addr = <12656>;
+		rom_factory_end_addr = <13199>;
+		rom_awb_sec2lsi_start_addr = <11600>;
+		rom_awb_sec2lsi_end_addr = <11607>;
+		rom_awb_sec2lsi_checksum_addr = <11612>;
+		rom_awb_sec2lsi_checksum_len = <12>;
+		rom_shading_sec2lsi_start_addr = <11616>;
+		rom_shading_sec2lsi_end_addr = <18247>;
+		rom_shading_sec2lsi_checksum_addr = <18252>;
+		rom_shading_sec2lsi_checksum_len = <6636>;
+		rom_factory_sec2lsi_start_addr = <18256>;
+
+		/* sensor ois - xgg ygg xcoef ycoef xsupper ysupper calmark */
+		rom_ois_list = <384 388 396 398 424 426 416>;
+	};
+
+	front_eeprom@51 {
+		compatible = "samsung,front-eeprom-i2c";
+		reg = <81>;
+		rom_power_position = <1>;
+		rom_size = <13072>;
+		cal_map_es_version = <1>;
+		camera_module_es_version = "A";
+
+		/* 0 header */
+		header_crc_check_list = <0 123 124>;
+
+		/* 0 cross-talk */
+		/* 1 standard cal */
+		crc_check_list = <128 2075 2076
+					2080 3115 3116>;
+
+		/* Master */
+		rom_header_version_start_addr = <30>;
+		rom_header_cal_data_start_addr = <2080>;
+		rom_header_cal_map_ver_start_addr = <48>;
+
+		rom_header_project_name_start_addr = <56>;
+		rom_header_module_id_addr = <86>; /* 80 + reserved bytes */
+		rom_header_sensor_id_addr = <96>;
+		rom_header_mtf_data_addr = <3120>;
+		rom_awb_master_addr = <2080>;
+
+		/* Front Crosstalk Cal data */
+		rom_xtc_cal_data_start_addr = <128>;
+		rom_xtc_cal_data_size = <1820>;
+		rom_xtc_cal_data_addr_list = <128 1688>;
+		use_standard_cal;
+		rom_standard_cal_start_addr = <2080>;
+		rom_standard_cal_end_addr = <3119>;
+		rom_standard_cal_sec2lsi_end_addr = <3695>;
+		rom_awb_start_addr = <2080>;
+		rom_awb_end_addr = <2087>;
+		rom_shading_start_addr = <2096>;
+		rom_shading_end_addr = <3112>;
+		rom_factory_start_addr = <3120>;
+		rom_factory_end_addr = <3695>;
+		rom_awb_sec2lsi_start_addr = <5840>;
+		rom_awb_sec2lsi_end_addr = <5847>;
+		rom_awb_sec2lsi_checksum_addr = <5852>;
+		rom_awb_sec2lsi_checksum_len = <12>;
+		rom_shading_sec2lsi_start_addr = <5856>;
+		rom_shading_sec2lsi_end_addr = <12487>;
+		rom_shading_sec2lsi_checksum_addr = <12492>;
+		rom_shading_sec2lsi_checksum_len = <6636>;
+		rom_factory_sec2lsi_start_addr = <12496>;
+
+		/* Dualized sensor details; */
+		/* 0 header */
+		header_dualized_crc_check_list = <0 123 124>;
+
+		/* 0 cross-talk */
+		/* 1 standard cal */
+		crc_dualized_check_list = <128 5835 5836
+					5840 7595 7596>;
+
+		/* Master */
+		rom_dualized_header_version_start_addr = <30>;
+		rom_dualized_header_cal_data_start_addr = <5840>;
+		rom_dualized_header_cal_map_ver_start_addr = <48>;
+
+		rom_dualized_header_project_name_start_addr = <56>;
+		rom_dualized_header_module_id_addr = <86>; /* 80 + reserved bytes */
+		rom_dualized_header_sensor_id_addr = <96>;
+		rom_dualized_header_mtf_data_addr = <6880>;
+		rom_dualized_awb_master_addr = <5840>;
+
+		/* Front Crosstalk Cal data */
+		rom_dualized_xtc_cal_data_start_addr = <128>;
+		rom_dualized_xtc_cal_data_size = <5586>;
+		rom_dualized_xtc_cal_data_addr_list = <128 2324>;
+		use_dualized_standard_cal;
+		rom_dualized_standard_cal_start_addr = <5840>;
+		rom_dualized_standard_cal_end_addr = <7599>;
+		rom_dualized_standard_cal_sec2lsi_end_addr = <7455>;
+		rom_dualized_awb_start_addr = <5840>;
+		rom_dualized_awb_end_addr = <5847>;
+		rom_dualized_shading_start_addr = <5856>;
+		rom_dualized_shading_end_addr = <7592>;
+		rom_dualized_factory_start_addr = <6880>;
+		rom_dualized_factory_end_addr = <7455>;
+		rom_dualized_awb_sec2lsi_start_addr = <5840>;
+		rom_dualized_awb_sec2lsi_end_addr = <5847>;
+		rom_dualized_awb_sec2lsi_checksum_addr = <5852>;
+		rom_dualized_awb_sec2lsi_checksum_len = <12>;
+		rom_dualized_shading_sec2lsi_start_addr = <5856>;
+		rom_dualized_shading_sec2lsi_end_addr = <12487>;
+		rom_dualized_shading_sec2lsi_checksum_addr = <12492>;
+		rom_dualized_shading_sec2lsi_checksum_len = <6636>;
+		rom_dualized_factory_sec2lsi_start_addr = <12496>;
+	};
+
+	rear3_eeprom@A8 {
+		compatible = "samsung,rear3-eeprom-i2c";
+		reg = <84>;
+		rom_power_position = <4>;
+		rom_size = <6880>;
+		cal_map_es_version = <1>;
+		camera_module_es_version = "A";
+
+		/* 0 header */
+		header_crc_check_list = <0 75 76>;
+
+		/* 0 module */
+		crc_check_list = <80 1227 1228>;
+
+		/* Master */
+		rom_header_version_start_addr = <10>;
+		rom_header_cal_data_start_addr = <80>;
+		rom_header_cal_map_ver_start_addr = <22>;
+
+		rom_header_project_name_start_addr = <30>;
+		rom_header_module_id_addr = <46>; /* 40 + reserved bytes */
+		rom_header_sensor_id_addr = <56>;
+		rom_awb_master_addr = <80>;
+		use_standard_cal;
+		rom_standard_cal_start_addr = <80>;
+		rom_standard_cal_end_addr = <1231>;
+		rom_standard_cal_sec2lsi_end_addr = <1263>;
+		rom_awb_start_addr = <80>;
+		rom_awb_end_addr = <87>;
+		rom_shading_start_addr = <91>;
+		rom_shading_end_addr = <1107>;
+		rom_factory_start_addr = <1232>;
+		rom_factory_end_addr = <1263>;
+		rom_awb_sec2lsi_start_addr = <80>;
+		rom_awb_sec2lsi_end_addr = <87>;
+		rom_awb_sec2lsi_checksum_addr = <92>;
+		rom_awb_sec2lsi_checksum_len = <12>;
+		rom_shading_sec2lsi_start_addr = <96>;
+		rom_shading_sec2lsi_end_addr = <6727>;
+		rom_shading_sec2lsi_checksum_addr = <6732>;
+		rom_shading_sec2lsi_checksum_len = <6636>;
+		rom_factory_sec2lsi_start_addr = <6848>;
+	};
+
+	is-actuator@0C {
+		compatible = "samsung,exynos-is-actuator-ak737x";
+		sensor-module = <&is_sensor_imx682>;
+		reg = <12>;
+		id = <0>; /* matching is_sensor id */
+
+		/* AK737x: addr 243, data 14 */
+		vendor_product_id = <243 14 243 19 243 0>;
+		vendor_first_pos = <120>;
+		vendor_first_delay = <2000>;
+		vendor_use_sleep_mode;
+		status = "okay";
+	};
+};
+
+&hsi2c_25 {
+	status = "okay";
+
+	/* Use 400KHz since SCL suddenly sets LOW while reading halldata with 1MHz */
+	clock-frequency = <1000000>;
+	samsung,scl-clk-stretching;
+	pinctrl-names = "default","on_i2c","off_i2c";
+	pinctrl-0 = <&hsi2c25_bus &mcu_n_rst>;
+	pinctrl-1 = <&hsi2c25_bus>;
+	pinctrl-2 = <&hsi2c25_bus>;
+
+	mcu@C4 {
+		compatible = "samsung,exynos-is-ois-mcu";
+		reg = <98>;
+		id = <0>;
+		gpio_mcu_reset = <&gpp2 7 1>;
+		gpio_mcu_boot0 = <&gpm10 0 1>;
+
+		/* wx_pole, wy_pole, gyro_orientation, tx_pole, ty_pole */
+		ois_gyro_list = <0 0 0>;
+	};
+};
+
+&hsi2c_22 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	gpios = <&gpm2 0 0 &gpm3 0 0>;
+	status = "okay";
+	clock-frequency = <1000000>;
+	samsung,reset-before-trans;
+	samsung,fast-plus-mode;
+	pinctrl-names = "default","on_i2c","off_i2c";
+	pinctrl-0 = <&hsi2c22_bus_in>;
+	pinctrl-1 = <&hsi2c22_bus>;
+	pinctrl-2 = <&hsi2c22_bus_in>;
+
+	is-imx258@20 {
+		compatible = "samsung,exynos-is-cis-imx258";
+		sensor-module = <&is_sensor_imx258>;
+		reg = <16>; /* 1 bit right shift */
+		id = <4>; /* matching is_sensor id */
+		sensor_f_number = <220>;	/* f number 2.2 */
+		setfile = "setB";
+		status = "okay";
+		rev_reg = <2606 1 48>;
+	};
+
+	is-hi1336@42 {
+		compatible = "samsung,exynos-is-cis-hi1336";
+		sensor-module = <&is_sensor_hi1336>;
+		reg = <33>; /* 1 bit right shift */
+		id = <4>; /* matching is_sensor id */
+		sensor_f_number = <220>;	/* f number 2.2 */
+		setfile = "setB";
+		status = "okay";
+	};
+
+	is-gc5035@6E {
+		compatible = "samsung,exynos-is-cis-gc5035";
+		sensor-module = <&is_sensor_gc5035>;
+		reg = <55>; /* 1 bit right shift */
+		id = <2>; /* matching is_sensor id */
+		sensor_f_number = <240>;	/* f number 2.4 */
+		setfile = "setB";
+		status = "okay";
+	};
+
+	is-gc5035-macro@7E {
+		compatible = "samsung,exynos-is-cis-gc5035-macro";
+		sensor-module = <&is_sensor_gc5035_macro>;
+		reg = <63>; /* 1 bit right shift */
+		id = <3>; /* matching is_sensor id */
+		sensor_f_number = <240>;	/* f number 2.4 */
+		setfile = "setB";
+		status = "okay";
+	};
+
+	rear3_otprom@42 {
+		compatible = "samsung,rear3-otprom-i2c";
+		reg = <4>;
+		rom_power_position = <4>;
+		rom_size = <6880>;
+		cal_map_es_version = <1>;
+		camera_module_es_version = "A";
+
+		/* 20210405_S21FE_UW_12M_Hi1336_OTP_Cal map V008.001_QC_LSI_Map */
+		/* 0 header */
+		header_crc_check_list = <0 75 76>;
+
+		/* 0 module */
+		crc_check_list = <80 1227 1228>;
+
+		/* Master */
+		rom_header_version_start_addr = <10>;
+		rom_header_cal_data_start_addr = <80>;
+		rom_header_cal_map_ver_start_addr = <22>;
+
+		rom_header_project_name_start_addr = <30>;
+		rom_header_module_id_addr = <46>; /* 40 + reserved bytes */
+		rom_header_sensor_id_addr = <56>;
+		rom_awb_master_addr = <80>;
+
+		/* standard cal */
+		use_standard_cal;
+		rom_standard_cal_start_addr = <80>;
+		rom_standard_cal_end_addr = <1231>;
+		rom_standard_cal_sec2lsi_end_addr = <6879>;
+		rom_awb_start_addr = <80>;
+		rom_awb_end_addr = <87>;
+		rom_shading_start_addr = <91>;
+		rom_shading_end_addr = <1120>;
+		rom_factory_start_addr = <1232>;
+		rom_factory_end_addr = <1263>;
+		rom_awb_sec2lsi_start_addr = <80>;
+		rom_awb_sec2lsi_end_addr = <87>;
+		rom_awb_sec2lsi_checksum_addr = <92>;
+		rom_awb_sec2lsi_checksum_len = <12>;
+		rom_shading_sec2lsi_start_addr = <96>;
+		rom_shading_sec2lsi_end_addr = <6727>;
+		rom_shading_sec2lsi_checksum_addr = <6732>;
+		rom_shading_sec2lsi_checksum_len = <6636>;
+		rom_factory_sec2lsi_start_addr = <6848>;
+	};
+
+	rear2_otprom@6E {
+		compatible = "samsung,rear2-otprom-i2c";
+		reg = <1>;
+		rom_power_position = <2>;
+		rom_size = <6880>;
+		cal_map_es_version = <1>;
+		camera_module_es_version = "A";
+
+		/* 0 header */
+		header_crc_check_list = <0 107 108>;
+
+		/* Master */
+		rom_header_version_start_addr = <0>;
+		rom_header_cal_map_ver_start_addr = <28>;
+		rom_header_project_name_start_addr = <36>;
+		rom_header_module_id_addr = <70>; /* 40 + reserved bytes */
+		rom_header_sensor_id_addr = <80>;
+	};
+
+	rear4_otprom@7E {
+		compatible = "samsung,rear4-otprom-i2c";
+		reg = <2>;
+		rom_power_position = <6>;
+		rom_size = <6736>;
+		cal_map_es_version = <1>;
+		camera_module_es_version = "A";
+
+		/* 0 header */
+		header_crc_check_list = <0 75 76>;
+
+		/* 0 module */
+		crc_check_list = <80 239 240>;
+
+		/* Master */
+		rom_header_version_start_addr = <10>;
+		rom_header_cal_data_start_addr = <80>;
+		rom_header_cal_map_ver_start_addr = <22>;
+		rom_header_project_name_start_addr = <30>;
+		rom_header_module_id_addr = <46>; /* 40 + reserved bytes */
+		rom_header_sensor_id_addr = <56>;
+		rom_awb_master_addr = <80>;
+		use_standard_cal;
+		rom_standard_cal_start_addr = <80>;
+		rom_standard_cal_end_addr = <243>;
+		rom_standard_cal_sec2lsi_end_addr = <243>;
+		rom_awb_start_addr = <80>;
+		rom_awb_end_addr = <87>;
+		rom_shading_start_addr = <96>;
+		rom_shading_end_addr = <232>;
+		rom_awb_sec2lsi_start_addr = <80>;
+		rom_awb_sec2lsi_end_addr = <87>;
+		rom_awb_sec2lsi_checksum_addr = <92>;
+		rom_awb_sec2lsi_checksum_len = <12>;
+		rom_shading_sec2lsi_start_addr = <96>;
+		rom_shading_sec2lsi_end_addr = <6727>;
+		rom_shading_sec2lsi_checksum_addr = <6732>;
+		rom_shading_sec2lsi_checksum_len = <6636>;
+	};
+};
+
+&exynos_is {
+	pinctrl-names = "default","sleep";
+	pinctrl-0 = <&is_flash &ois_ldo_en>;
+	pinctrl-1 = <>;
+
+	vender {
+		use_module_check;
+		use_ois;
+		check_sensor_vendor;
+		ois_sensor_index = <0>;
+		aperture_sensor_index = <0>;
+		mcu_sensor_index = <0>;
+		is_vendor_sensor_count = <5>;
+		max_supported_camera = <6>;
+		supported_cameraId = <0 1 23 52 58 60>;
+
+		/*
+		* Wide(0)
+		* Front(1)
+		* U Wide(2)
+		* Front 80(3) - not available for factory
+		* Front Secure(5) - not available for factory
+		* DUAL_REAR_PORTRAIT_WIDE(23)
+		* Bokeh(52)
+		* Rear_UW(58)
+		* Macro(60)
+		*/
+		/* sysfs camera id */
+		max_camera_num = <7>;
+
+		sensor_id {
+			0 = <124 62>;	/* IMX682 S5KGW1 */
+			1 = <121 73>;	/* S5KGD2 IMX616 */
+			2 = <210>;	/* GC5035 */
+			4 = <110 211>;	/* IMX258 HI1336 */
+			6 = <210>;	/* GC5035 */
+		};
+
+		camera_info0 {
+			internal_id = <0>;	/* 0 : wide */
+			isp = <0>;		/* 0 : INT, 1 : EXT, 2 : SOC */
+			cal_memory = <2>;	/* 0 : N, 1 : FROM, 2 : EEPROM, 3 : OTP */
+			read_version = <0>;	/* 0 : SYSFS, 1 : CAMON */
+			core_voltage = <0>;	/* 0 : N, 1 : Y */
+			upgrade = <0>;		/* 0 : N, 1 : SYSFS , 2 : CAMON */
+			fw_write = <0>;		/* 0 : N, 1 : OS, 2 : SD, 3 : ALL */
+			fw_dump = <0>;		/* 0 : N, 1 : Y */
+			companion = <0>;	/* 0 : N, 1 : Y */
+			ois = <1>;		/* 0 : N, 1 : Y */
+			valid = <1>;		/* 0 : INVALID, 1 : VALID */
+		};
+
+		camera_info1 {
+			internal_id = <1>;	/* 1 : front master */
+			isp = <0>;		/* 0 : INT, 1 : EXT, 2 : SOC */
+			cal_memory = <2>;	/* 0 : N, 1 : FROM, 2 : EEPROM, 3 : OTP */
+			read_version = <0>;	/* 0 : SYSFS, 1 : CAMON */
+			core_voltage = <0>;	/* 0 : N, 1 : Y */
+			upgrade = <0>;		/* 0 : N, 1 : SYSFS, 2 : CAMON */
+			fw_write = <0>;		/* 0 : N, 1 : OS, 2 : SD, 3 : ALL */
+			fw_dump = <0>;		/* 0 : N, 1 : Y */
+			companion = <0>;	/* 0 : N, 1 : Y */
+			ois = <0>;		/* 0 : N, 1 : Y */
+			valid = <1>;		/* 0 : INVALID, 1 : VALID */
+		};
+
+		camera_info2 {
+			internal_id = <2>;	/* 2 : ultra wide */
+			isp = <0>;		/* 0 : INT, 1 : EXT, 2 : SOC */
+			cal_memory = <3>;	/* 0 : N, 1 : FROM, 2 : EEPROM, 3 : OTP */
+			read_version = <0>;	/* 0 : SYSFS, 1 : CAMON */
+			core_voltage = <0>;	/* 0 : N, 1 : Y */
+			upgrade = <0>;		/* 0 : N, 1 : SYSFS, 2 : CAMON */
+			fw_write = <0>;		/* 0 : N, 1 : OS, 2 : SD, 3 : ALL */
+			fw_dump = <0>;		/* 0 : N, 1 : Y */
+			companion = <0>;	/* 0 : N, 1 : Y */
+			ois = <0>;		/* 0 : N, 1 : Y */
+			valid = <1>;		/* 0 : INVALID, 1 : VALID */
+		};
+
+		camera_info4 {
+			internal_id = <4>;	/* 4 : bokeh */
+			isp = <0>;		/* 0 : INT, 1 : EXT, 2 : SOC */
+			cal_memory = <3>;	/* 0 : N, 1 : FROM, 2 : EEPROM, 3 : OTP */
+			read_version = <0>;	/* 0 : SYSFS, 1 : CAMON */
+			core_voltage = <0>;	/* 0 : N, 1 : Y */
+			upgrade = <0>;		/* 0 : N, 1 : SYSFS, 2 : CAMON */
+			fw_write = <0>;		/* 0 : N, 1 : OS, 2 : SD, 3 : ALL */
+			fw_dump = <0>;		/* 0 : N, 1 : Y */
+			companion = <0>;	/* 0 : N, 1 : Y */
+			ois = <0>;		/* 0 : N, 1 : Y */
+			valid = <1>;		/* 0 : INVALID, 1 : VALID */
+		};
+
+		camera_info6 {
+			internal_id = <6>;	/* 6 : MACRO */
+			isp = <0>;		/* 0 : INT, 1 : EXT, 2 : SOC */
+			cal_memory = <3>;	/* 0 : N, 1 : FROM, 2 : EEPROM, 3 : OTP */
+			read_version = <0>;	/* 0 : SYSFS, 1 : CAMON */
+			core_voltage = <0>;	/* 0 : N, 1 : Y */
+			upgrade = <0>;		/* 0 : N, 1 : SYSFS, 2 : CAMON */
+			fw_write = <0>;		/* 0 : N, 1 : OS, 2 : SD, 3 : ALL */
+			fw_dump = <0>;		/* 0 : N, 1 : Y */
+			companion = <0>;	/* 0 : N, 1 : Y */
+			ois = <0>;		/* 0 : N, 1 : Y */
+			valid = <1>;		/* 0 : INVALID, 1 : VALID */
+		};
+	};
+
+	lic_offsets {
+
+		/* 3AA = <setA lic offset0, setA lic offset1, set A trigger context */
+		/*		setB lic offset0, setB lic offset1, set B trigger context> */
+		/* 4672: 4640x4352 */
+		/* 5824: 5804x4352 */
+		3AA = <5461 10922 0 5461 10922 0>;
+	};
+
+	buffer_info {
+		ypp_buf_max_width = <4608>;	/* defalut value : 5760 */
+	};
+
+	is_dvfs {
+
+		table0 {
+			desc = "dvfs table v0.2";
+			default_cam = <1>;
+			default_isp = <1>;
+			default_mif = <1>;
+			default_int = <2>;
+			default_cpu = "0-5";
+			rear_single_photo_mif = <3>;
+			rear_single_photo_int = <4>;
+			rear_single_photo_cpu = "0-5";
+			rear_single_photo_full_mif = <1>;
+			rear_single_photo_full_int = <2>;
+			rear_single_photo_full_cpu = "0-5";
+			rear_single_vt_photo_mif = <1>;
+			rear_single_vt_photo_int = <2>;
+			rear_single_vt_photo_cpu = "0-5";
+			rear_single_video_fhd30_mif = <3>;
+			rear_single_video_fhd30_int = <5>;
+			rear_single_video_fhd30_cpu = "0-5";
+			rear_single_videohdr_mif = <0>;
+			rear_single_videohdr_int = <0>;
+			rear_single_videohdr_cpu = "0-5";
+			rear_single_video_fhd60_mif = <0>;
+			rear_single_video_fhd60_int = <2>;
+			rear_single_video_fhd60_cpu = "0-5";
+			rear_single_video_uhd30_mif = <0>;
+			rear_single_video_uhd30_int = <2>;
+			rear_single_video_uhd30_cpu = "0-5";
+			rear_single_video_uhd60_mif = <0>;
+			rear_single_video_uhd60_int = <0>;
+			rear_single_video_uhd60_cpu = "0-5";
+			rear_single_capture_isp = <0>;
+			rear_single_capture_mif = <0>;
+			rear_single_capture_int = <0>;
+			rear_single_capture_cpu = "0-5";
+			rear_single_video_fhd120_mif = <0>;
+			rear_single_video_fhd120_int = <2>;
+			rear_single_video_fhd120_cpu = "0-5";
+			rear_single_video_fhd240_mif = <0>;
+			rear_single_video_fhd240_int = <0>;
+			rear_single_video_fhd240_hpg = <8>;
+			rear_single_video_fhd240_cpu = "0-5";
+			rear_single_video_fhd480_mif = <0>;
+			rear_single_video_fhd480_int = <0>;
+			rear_single_video_fhd480_cpu = "0-5";
+			rear_single_video_hd30_isp = <3>;
+			rear_single_video_hd30_mif = <1>;
+			rear_single_video_hd30_int = <2>;
+			rear_single_video_hd30_cpu = "0-5";
+			rear_single_video_hd120_isp = <3>;
+			rear_single_video_hd120_mif = <1>;
+			rear_single_video_hd120_int = <2>;
+			rear_single_video_hd120_cpu = "0-5";
+			rear_single_video_hd240_mif = <0>;
+			rear_single_video_hd240_int = <1>;
+			rear_single_video_hd240_hpg = <8>;
+			rear_single_video_hd240_cpu = "0-5";
+			rear_single_ssm_isp = <0>;
+			rear_single_ssm_mif = <0>;
+			rear_single_ssm_int = <0>;
+			rear_single_ssm_cpu = "0-5";
+			rear_single_video_8k24_mif = <0>;
+			rear_single_video_8k24_int = <0>;
+			rear_single_video_8k24_cpu = "0-5";
+			rear_single_video_8k30_mif = <0>;
+			rear_single_video_8k30_int = <0>;
+			rear_single_video_8k30_cpu = "0-5";
+			rear_single_remosaic_photo_mif = <0>;
+			rear_single_remosaic_photo_int = <0>;
+			rear_single_remosaic_photo_cpu = "0-5";
+			rear_single_remosaic_capture_isp = <0>;
+			rear_single_remosaic_capture_mif = <0>;
+			rear_single_remosaic_capture_int = <0>;
+			rear_single_remosaic_capture_cpu = "0-5";
+			rear_single_fastae_mif = <0>;
+			rear_single_fastae_int = <0>;
+			rear_single_fastae_cpu = "0-5";
+			rear_dual_wide_tele_photo_mif = <0>;
+			rear_dual_wide_tele_photo_int = <0>;
+			rear_dual_wide_tele_photo_cpu = "0-5";
+			rear_dual_wide_ultrawide_photo_mif = <0>;
+			rear_dual_wide_ultrawide_photo_int = <0>;
+			rear_dual_wide_ultrawide_photo_cpu = "0-5";
+			rear_dual_wide_ultrawide_video_fhd30_mif = <0>;
+			rear_dual_wide_ultrawide_video_fhd30_int = <0>;
+			rear_dual_wide_ultrawide_video_fhd30_cpu = "0-5";
+			rear_dual_wide_ultrawide_video_uhd30_mif = <0>;
+			rear_dual_wide_ultrawide_video_uhd30_int = <0>;
+			rear_dual_wide_ultrawide_video_uhd30_cpu = "0-5";
+			rear_dual_wide_ultrawide_capture_isp = <0>;
+			rear_dual_wide_ultrawide_capture_mif = <0>;
+			rear_dual_wide_ultrawide_capture_int = <0>;
+			rear_dual_wide_ultrawide_capture_cpu = "0-5";
+			triple_photo_mif = <0>;
+			triple_photo_int = <0>;
+			triple_photo_cpu = "0-5";
+			triple_video_fhd30_mif = <0>;
+			triple_video_fhd30_int = <0>;
+			triple_video_fhd30_cpu = "0-5";
+			triple_video_uhd30_mif = <0>;
+			triple_video_uhd30_int = <0>;
+			triple_video_uhd30_cpu = "0-5";
+			triple_video_fhd60_mif = <0>;
+			triple_video_fhd60_int = <0>;
+			triple_video_fhd60_cpu = "0-5";
+			triple_video_uhd60_mif = <0>;
+			triple_video_uhd60_int = <0>;
+			triple_video_uhd60_cpu = "0-5";
+			triple_capture_isp = <0>;
+			triple_capture_mif = <0>;
+			triple_capture_int = <0>;
+			triple_capture_cpu = "0-5";
+			front_single_photo_mif = <4>;
+			front_single_photo_int = <4>;
+			front_single_photo_cpu = "0-5";
+			front_single_photo_full_mif = <2>;
+			front_single_photo_full_int = <3>;
+			front_single_photo_full_cpu = "0-5";
+			front_single_video_fhd30_mif = <3>;
+			front_single_video_fhd30_int = <4>;
+			front_single_video_fhd30_cpu = "0-5";
+			front_single_video_uhd30_isp = <3>;
+			front_single_video_uhd30_mif = <0>;
+			front_single_video_uhd30_int = <2>;
+			front_single_video_uhd30_cpu = "0-5";
+			front_single_video_fhd60_mif = <0>;
+			front_single_video_fhd60_int = <4>;
+			front_single_video_fhd60_cpu = "0-5";
+			front_single_video_uhd60_mif = <0>;
+			front_single_video_uhd60_int = <0>;
+			front_single_video_uhd60_cpu = "0-5";
+			front_single_video_hd30_mif = <3>;
+			front_single_video_hd30_int = <4>;
+			front_single_video_hd30_cpu = "0-5";
+			front_single_video_hd120_mif = <0>;
+			front_single_video_hd120_int = <0>;
+			front_single_video_hd120_cpu = "0-5";
+			front_single_capture_isp = <3>;
+			front_single_capture_mif = <1>;
+			front_single_capture_int = <2>;
+			front_single_capture_cpu = "0-5";
+			front_single_vt_mif = <2>;
+			front_single_vt_int = <3>;
+			front_single_vt_cpu = "0-5";
+			front_single_secure_isp = <6>;
+			front_single_secure_mif = <2>;
+			front_single_secure_int = <3>;
+			front_single_secure_cpu = "0-5";
+			front_single_video_fhd120_mif = <0>;
+			front_single_video_fhd120_int = <0>;
+			front_single_video_fhd120_cpu = "0-5";
+			pip_dual_photo_mif = <0>;
+			pip_dual_photo_int = <0>;
+			pip_dual_photo_cpu = "0-5";
+			pip_dual_capture_isp = <0>;
+			pip_dual_capture_mif = <0>;
+			pip_dual_capture_int = <0>;
+			pip_dual_capture_cpu = "0-5";
+			pip_dual_video_fhd30_mif = <0>;
+			pip_dual_video_fhd30_int = <0>;
+			pip_dual_video_fhd30_cpu = "0-5";
+			ext_rear_single_cam = <0>;
+			ext_rear_single_isp = <0>;
+			ext_rear_single_mif = <0>;
+			ext_rear_single_int = <0>;
+			ext_rear_single_cpu = "0-5";
+			ext_front_secure_cam = <0>;
+			ext_front_secure_isp = <0>;
+			ext_front_secure_mif = <0>;
+			ext_front_secure_int = <0>;
+			ext_front_secure_cpu = "0-5";
+			max_cam = <0>;
+			max_isp = <0>;
+			max_mif = <0>;
+			max_int = <0>;
+			max_cpu = "0-5";
+		};
+	};
+};

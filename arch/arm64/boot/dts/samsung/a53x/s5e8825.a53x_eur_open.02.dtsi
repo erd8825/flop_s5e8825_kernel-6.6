@@ -1,0 +1,33 @@
+/*
+ * SAMSUNG A53X board device tree source
+ *
+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+ *		http://www.samsung.com
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ */
+
+#define A53X_MODEL "Samsung A53X EUR OPEN REV01 based on S5E8825"
+
+#include "s5e8825.a53x_common.dtsi"
+#include "s5e8825-a53x_pm_00.dtsi"
+#include "camera/s5e8825-a53x-camera.dtsi"
+
+#define BOARD_ID	1
+#define BOARD_REV	0
+
+/ {
+	compatible = "samsung,s5e8825", "samsung,ERD8825";
+	board_id = <BOARD_ID>;
+	board_rev = <BOARD_REV>;
+};
+
+&serial_0 {
+	status = "okay";
+};
+
+&dwmmc_2 {
+	card-detect-invert;
+};
