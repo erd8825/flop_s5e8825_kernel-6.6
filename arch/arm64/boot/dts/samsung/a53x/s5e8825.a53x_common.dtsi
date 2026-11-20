@@ -1203,127 +1203,13 @@
 };
 
 / {
-	fragment@dsim_freq {
-		target-path = "/";
-
-		__overlay__ {
-
-			dsim_freq_1108: dsim_freq_1108 {
-				hs-clk = <1108>;
-				pmsk = <2 170 2 30247 13 4 0 0 0 0 0 0 0 0>;
-				cmd_underrun_lp_ref = <2107>;
-			};
-
-			dsim_freq_1124: dsim_freq_1124 {
-				hs-clk = <1124>;
-				pmsk = <2 173 2 11343 13 4 0 0 0 0 0 0 0 0>;
-				cmd_underrun_lp_ref = <2184>;
-			};
-
-			dsim_freq_1125: dsim_freq_1125 {
-				hs-clk = <1125>;
-				pmsk = <2 173 2 5041 13 4 0 0 0 0 0 0 0 0>;
-				cmd_underrun_lp_ref = <2189>;
-			};
-		};
-	};
-};
-
-/ {
 	fragment@panel_drv {
 		target-path = "/";
 
 		__overlay__ {
 
-			ffc_1108: ffc_1108 {
-				osc = <181300>;
-				hs-clk = <1108>;
-				command = [c5 0d 10 80 45 53 c7];
-			};
-
-			ffc_1124: ffc_1124 {
-				osc = <181300>;
-				hs-clk = <1124>;
-				command = [c5 0d 10 80 45 52 96];
-			};
-
-			ffc_1125: ffc_1125 {
-				osc = <181300>;
-				hs-clk = <1125>;
-				command = [c5 0d 10 80 45 52 83];
-			};
-
 			s6e3fc3: s6e3fc3_ddi {
-				id = <4227>;
-				mode = <2>;
-				resolution = <1080 2400>;
 				size = <67 150>;
-				timing,refresh = <60>;
-				timing,h-porch = <2 2 2>;
-				timing,v-porch = <15 8 1>;
-				timing,dsi-hs-clk = <1108>;
-				timing,pmsk = <2 170 2 30247 13 4 0 0 0 0 0 0 0 0>;
-				timing,dsi-escape-clk = <20>;
-				mic_en = <0>;
-				mic_ratio = <2>;
-				mic_ver = <2>;
-				type_of_ddi = <0>;
-				dsc_en = <1>;
-				dsc_cnt = <1>;
-				dsc_slice_num = <2>;
-				dsc_slice_h = <40>;
-				data_lane = <4>;
-				cmd_underrun_cnt = <9935>;
-				mres_en = <1>;
-				mres_number = <1>;
-				mres_width = <1080>;
-				mres_height = <2400>;
-				mres_dsc_width = <540>;
-				mres_dsc_height = <40>;
-				mres_dsc_en = <1>;
-				default_mode = <1>;
-				display_mode = <1080 2400 120 2107 1 540 40 1080 2400 60 7991 1 540 40>;
-				hdr_num = <0>;
-				color_mode = <0 7 9>;
-				dynamic_mipi_tbl = <&dsim_freq_1108 &dsim_freq_1124 &dsim_freq_1125>;
-				dynamic_mipi_ffc0 = <&ffc_1108 &ffc_1124 &ffc_1125>;
-			};
-
-			s6e3fc3_v2: s6e3fc3_v2_ddi {
-				id = <8388612>;
-				mode = <2>;
-				resolution = <1080 2400>;
-				size = <70 155>;
-				timing,refresh = <60>;
-				timing,h-porch = <2 2 2>;
-				timing,v-porch = <15 8 1>;
-				timing,dsi-hs-clk = <1660>;
-				timing,pmsk = <4 255 1 0 13 4 0 0 0 0 0 0 0 0>;
-				timing,dsi-escape-clk = <20>;
-				mic_en = <0>;
-				mic_ratio = <0>;
-				mic_ver = <0>;
-				type_of_ddi = <0>;
-				dsc_en = <1>;
-				dsc_cnt = <1>;
-				dsc_slice_num = <2>;
-				dsc_slice_h = <40>;
-				data_lane = <4>;
-				cmd_underrun_cnt = <9935>;
-				mres_en = <1>;
-				mres_number = <1>;
-				mres_width = <1080>;
-				mres_height = <2400>;
-				mres_dsc_width = <540>;
-				mres_dsc_height = <40>;
-				mres_dsc_en = <1>;
-				default_mode = <1>;
-				display_mode = <1080 2400 90 5093 1 540 40 1080 2400 60 9935 1 540 40>;
-				hdr_num = <0>;
-			};
-
-			s6e3fc3_m34x_ddi: s6e3fc3_m34x_ddi {
-				size = <70 149>;
 				hdr_num = <0>;
 			};
 
@@ -1394,7 +1280,7 @@
 				panels {
 
 					s6e3fc3_a53x: s6e3fc3_a53x {
-						ddi = <&s6e3fc3>;
+						ap-vendor-setting = <&s6e3fc3>;
 						display-mode = <&a53x_panel_display_modes>;
 						power-ctrl = <&s6e3fc3_a53x_power_ctrl>;
 						freq-hop = <&a53x_freq_hop_table>;
@@ -1584,6 +1470,8 @@
 
 					/* DSI parameters */
 					cmd_lp_ref = <19503>;
+					doze_mode;
+					panel_lp_mode;
 				};
 			};
 		};
