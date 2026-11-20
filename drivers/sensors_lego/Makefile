@@ -8,4 +8,4 @@ else ifneq (,$(filter y,$(CONFIG_SENSORS_A96T396) $(CONFIG_SENSORS_A96T396_SUB) 
 	obj-y += a96t396.o
 endif
 obj-$(CONFIG_SENSORS_ISG6320)	    += isg6320.o
-
+obj-$(CONFIG_SENSORS_SX9380) += sx938x.o
