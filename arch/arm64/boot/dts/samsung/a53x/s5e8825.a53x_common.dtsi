@@ -500,13 +500,7 @@
 					samsung,haptic_intensities = <>;
 				};
 
-				sm5714_charger: sm5714-charger {
-					status = "disable";
-					compatible = "samsung,sm5714-charger";
-				};
-
 				sec_battery: battery {
-					battery,otg_name = "sm5714-otg";
 					battery,fgsrc_switch_name = "sm5714-fuelgauge"; /* Fuelgauge voltage source */
 					status = "okay";
 					compatible = "samsung,sec-battery";
@@ -1939,15 +1933,7 @@
 
 #include "../s5e8825_samsung_debug.dtsi"
 
-&hsi2c_5 {
-	status = "okay";
-
-	sm5451_charger: sm5451@63 {
-		compatible = "siliconmitus,sm5451";
-		reg = <99>;
-		sm5451,freq_byp = <1>;
-	};
-};
+#include "../sm5451_charger.dtsi"
 
 &pinctrl_0 {
 
@@ -4728,3 +4714,5 @@
 		};
 	};
 };
+
+#include "../sm5714_charger.dtsi"
